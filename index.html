@@ -331,7 +331,7 @@ footer b{color:var(--on)}
       <p>José Luis Sánchez Sánchez, profesor de Biología y Geología en Secundaria, máster en Bioinformática. Imparte formación para docentes sobre este tema en el CEFIRE de la Comunitat Valenciana.</p>
       <div class="ph" style="margin-top:22px"><span class="tile" style="background:var(--c)"><svg class="i"><use href="#i-mail"/></svg></span><h3>Solicitar la guía y acceso docente</h3></div>
       <p>Para pedir la guía del profesorado con soluciones o la copia de Moodle, escribe desde este formulario. Para opiniones y sugerencias está <a href="#contacto">Contacto</a>. Se envían solo a profesorado.</p>
-      <!-- FormSubmit: al publicar, poner action="https://formsubmit.co/CODIGO" (código que da FormSubmit tras activar) -->
+      <!-- Formspree: poner action="https://formspree.io/f/CODIGO" -->
       <form class="req" id="reqForm" method="POST" action="" target="_blank" novalidate>
         <div class="fr2">
           <label>Nombre y apellidos<input name="nombre" required autocomplete="name"></label>
@@ -345,9 +345,8 @@ footer b{color:var(--on)}
           <label class="chk"><input type="checkbox" name="solicita" value="Otra cosa / consulta">Otra cosa o consulta</label>
         </fieldset>
         <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Curso y materia en que lo usarás, dudas o propuestas"></textarea></label>
-        <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_subject" value="Bioinformática en el aula: solicitud desde la web">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="send"><svg class="i"><use href="#i-mail"/></svg>Enviar solicitud</button>
         <p class="fnote">Los datos solo se usan para responder a tu solicitud.</p>
       </form>
@@ -373,7 +372,7 @@ footer b{color:var(--on)}
   <div class="band"><div class="wrap two">
     <div class="panel">
       <div class="ph"><span class="tile" style="background:var(--c)"><svg class="i"><use href="#i-mail"/></svg></span><h3>Opiniones y sugerencias</h3></div>
-      <!-- FormSubmit: al publicar, poner el mismo action que en reqForm -->
+      <!-- Formspree: el mismo action que reqForm -->
       <form class="req" id="opForm" method="POST" action="" target="_blank" novalidate>
         <fieldset><legend>Soy</legend>
           <label class="chk"><input type="radio" name="perfil" value="Docente" checked>Docente</label>
@@ -388,9 +387,8 @@ footer b{color:var(--on)}
           <label>Nombre <small>(opcional)</small><input name="nombre" autocomplete="name"></label>
           <label>Correo <small>(si quieres respuesta)</small><input name="email" type="email" autocomplete="email"></label>
         </div>
-        <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_subject" value="Bioinformática en el aula: opinión o sugerencia">
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button type="submit" class="send"><svg class="i"><use href="#i-mail"/></svg>Enviar</button>
         <p class="fnote">Los datos solo se usan para leer y responder tu mensaje.</p>
       </form>
