@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bioinformática en el aula (D)</title>
+<meta name="claude:search" content="Versión combinada del prototipo de sitio web Bioinformática en el aula, para profesorado y alumnado de ESO y Bachillerato, pensada para GitHub Pages. Reúne un módulo de cuatro unidades con guía del profesorado, vídeos, diapositivas y prácticas, además de prácticas complementarias, una ampliación con Python y datos de autoría y licencia. Su portada azul cobalto dibuja un cromatograma de secuenciación con las unidades como exones de un gen, y cada sección tiene su color e iconos, con tabla de materiales por unidad y descarga de la guía.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday con portada de cartel: claro para el profesorado, con impacto en la entrada
+   IDEA un navegador genómico: el módulo es un gen, cada unidad un exón; colores de cromatograma A C G T
+   PICTURE cromatograma luminoso sobre una banda cobalto a todo el ancho, con el gen del módulo debajo
+   COLOUR cobalto dominante en bandas de cabecera y pie; fondo azul muy claro con tarjetas blancas; A C G T como acentos
+   TYPE Archivo (títulos) + Source Sans 3 (texto) + JetBrains Mono solo en la secuencia
+   LAYOUT cabecera cobalto con título, cromatograma y cifras; debajo tarjetas con icono; en móvil se apila */
+:root{color-scheme:light dark;--bg:light-dark(#eef2fc,#0a1020);--card:light-dark(#ffffff,#121b31);--ink:light-dark(#0f1d36,#e6ecf7);--mute:light-dark(#4a5a75,#a3b1c8);--line:light-dark(#d9e0ef,#24304a);--co:light-dark(#1f4fd6,#7c9cff);--hero:light-dark(#1b3fc0,#0e1d57);--hero2:light-dark(#2a5ce8,#16297a);--on:#ffffff;--onm:rgba(255,255,255,.8);--a:#1a9e55;--c:#1f5fd6;--g:#e89c00;--t:#e0312b;--p:#7a4fb3;--s0:light-dark(#1b3fc0,#0e1d57);--s1:light-dark(#0e7556,#0a3d2f);--s2:light-dark(#0b6a8c,#08384a);--s3:light-dark(#a85f00,#4a2c05);--s4:light-dark(#6a3fa6,#2f1d4f);--cur:var(--s0);--k0:#7a4fb3;--k1:#1a9e55;--k2:#1f5fd6;--k3:#d0312b;--k4:#d98a00;--ha:#4be38f;--hc:#8ccfff;--hg:#ffc83d;--ht:#ff6f6f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:.6em 0}
+a{color:var(--co)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--hg);outline-offset:2px;border-radius:8px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.hero{background:radial-gradient(120% 140% at 85% -10%,color-mix(in srgb,var(--sh,var(--s0)) 72%,#6fa0ff),var(--sh,var(--s0)) 62%);color:var(--on);position:relative;overflow:hidden}
+.hero .lead{color:var(--onm)}
+.hero a{color:var(--on)}
+.phead{display:flex;gap:20px;align-items:center}
+.big{width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.14);flex:none}
+.big svg.i{width:38px;height:38px}
+header{position:sticky;top:0;z-index:5;background:var(--cur);transition:background .2s;color:var(--on);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Archivo,sans-serif;color:var(--on);text-decoration:none;margin-right:auto}
+.logo i{display:flex;gap:2px}
+.logo b{width:6px;height:22px;border-radius:3px}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--onm);font-weight:600;font-size:16px;min-height:44px}
+nav a svg.i{width:19px;height:19px}
+nav a:hover{background:rgba(255,255,255,.1);color:var(--on)}
+nav a[aria-current=page]{color:var(--cur);background:#fff}
+nav a svg.i{color:#fff;background:var(--nc);border-radius:6px;padding:3px;width:24px!important;height:24px!important}
+nav a[aria-current=page] svg.i{color:#fff}
+section[data-view]{display:none}
+section[data-view].on{display:block}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:44em}
+.fig{position:relative;height:clamp(250px,30vw,330px);margin-top:22px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:26px}
+.stats>div{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+.stats .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}
+.stats b.wr{white-space:normal;font-size:clamp(18px,1.8vw,22px)}
+.stats b{display:block;font:800 clamp(24px,2.6vw,30px)/1.1 Archivo,sans-serif;white-space:nowrap}
+.stats span span,.stats p span{color:var(--onm);font-size:15px;line-height:1.3;display:block}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(20,40,120,.45)}
+.card p{color:var(--mute);margin:0 0 6px}
+.tile{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:6px;flex:none}
+.tile svg.i{width:28px;height:28px}
+.btn{margin-top:auto;align-self:start;display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;padding:10px 16px;border-radius:12px;background:color-mix(in srgb,var(--co) 12%,transparent);color:var(--co);min-height:44px}
+.btn:hover{background:var(--co);color:#fff}
+.btn svg.i{width:18px;height:18px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:3px 11px;border-radius:99px;background:color-mix(in srgb,var(--co) 10%,var(--card));color:var(--mute);margin:0 6px 6px 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+.files{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.files a{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);min-height:48px;background:var(--card)}
+.files a:hover{border-color:var(--co);box-shadow:0 0 0 3px color-mix(in srgb,var(--co) 15%,transparent)}
+.fi{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
+.fi svg.i{width:19px;height:19px}
+.files small{margin-left:auto;color:var(--mute);font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.files small b{font:600 12px "JetBrains Mono",monospace}
+.unit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 40px;padding:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;margin-top:18px;border-top:6px solid var(--uc)}
+.uh{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+.uh .tile{width:60px;height:60px;margin:0;background:var(--uc)}
+.unit h3{font-size:clamp(22px,2.6vw,28px);margin:2px 0 0}
+.num{font:700 15px Archivo,sans-serif;color:var(--mute);display:flex;align-items:center}
+.prac{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.prac a{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;text-decoration:none;font-weight:600;color:#fff;min-height:44px}
+.prac a:hover{filter:brightness(1.1)}
+.prac a svg.i{width:18px;height:18px}
+.extra{margin-top:16px;padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--uc) 10%,var(--card));display:flex;gap:14px}
+.extra .fi{background:var(--uc);width:40px;height:40px}
+.extra h4{margin:0 0 4px;font:700 17px Archivo,sans-serif}
+.extra p{margin:0;color:var(--mute);font-size:16px}
+.weights{display:flex;height:56px;border-radius:12px;overflow:hidden;margin:16px 0 10px}
+.weights div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:15px;padding:0 6px;text-align:center;line-height:1.1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:24px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.ph{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.ph .tile{margin:0}
+.note{display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--g) 14%,var(--card));font-size:16px;margin-top:18px}
+.note svg.i{color:var(--g)}
+.cite{font:15px/1.5 "JetBrains Mono",monospace;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-wrap:anywhere}
+button{display:inline-flex;align-items:center;gap:8px;font:600 16px "Source Sans 3",sans-serif;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--co);color:#fff;cursor:pointer}
+button svg.i{width:18px;height:18px}
+.hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.hb a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16.5px}
+.hb a svg.i{width:20px;height:20px}
+.hb .w{background:#fff;color:var(--s0)}
+.hb .t{border:2px solid rgba(255,255,255,.7);color:#fff}
+.hb a:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr));gap:20px;margin-top:22px}
+.who .card{border-top:6px solid var(--wc)}
+.who .card h3{font-size:24px}
+.who ul{margin:4px 0 10px;padding-left:1.1em;color:var(--mute)}
+.who li{margin:3px 0}
+.who .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn.s{background:var(--wc);color:#fff}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:16px;padding:18px 20px;border-radius:16px;background:color-mix(in srgb,var(--k0) 10%,var(--card))}
+.dl a.big2{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;background:var(--k0);color:#fff;font-weight:700;text-decoration:none}
+.dl a.big2 svg.i{width:20px;height:20px}
+.dl span{color:var(--mute);font-size:15px}
+.tbl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 18px;margin-top:18px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:center;font-size:14px;font-weight:700;padding:12px 8px;border-bottom:2px solid var(--line);color:var(--dc,var(--mute))}
+th:first-child{text-align:left}
+td{padding:12px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td:first-child{text-align:left}
+td .tt{display:flex;align-items:center;gap:12px}
+td .tt .fi{background:var(--uc)}
+td .tt b{display:block;font:700 16px/1.2 Archivo,sans-serif}
+td .tt small{color:var(--mute);font-size:13px}
+a.d{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:40px;padding:0 10px;border-radius:10px;text-decoration:none;font-size:13.5px;font-weight:700;color:#fff;background:var(--dc);margin:2px}
+a.d svg.i{width:16px;height:16px}
+a.d:hover{filter:brightness(1.1)}
+.na{color:var(--mute)}
+.unit .extra{grid-column:1/-1;margin-top:0}
+.mats{display:grid;align-content:start}
+.mrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:10px;padding:10px 0;border-bottom:3px solid color-mix(in srgb,var(--uc) 25%,var(--line))}
+.mrow:last-child{border-bottom:0}
+.mrow>span{font-weight:700;font-size:14px;color:var(--mute)}
+.mrow>div{display:flex;flex-wrap:wrap;gap:6px}
+.extra .mrow{border-bottom-color:color-mix(in srgb,var(--uc) 30%,transparent)}
+@media(max-width:600px){.mrow{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px}.stack td::before{content:attr(data-l);font-size:12px;color:var(--mute)}.stack td[colspan]{grid-column:span 3;flex-direction:row;flex-wrap:wrap;justify-content:center}.stack td[colspan]::before{width:100%;text-align:center}.stack td:first-child{grid-column:1/-1;align-items:flex-start;margin-bottom:6px}.stack td:first-child::before{content:none}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;transition:transform .25s;z-index:9;max-width:calc(100% - 32px)}
+.toast.show{transform:translateX(-50%)}
+footer{background:var(--cur);color:var(--onm);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+footer b{color:var(--on)}
+@media(max-width:860px){.unit{grid-template-columns:minmax(0,1fr)}nav a span{display:none}nav a[aria-current=page] span{display:inline}}
+@media(max-width:600px){.bar{padding-block:6px}nav{width:100%}nav a{padding:8px 11px}.fig{height:240px}.unit,.panel{padding:20px}.big{width:56px;height:56px}.big svg.i{width:30px;height:30px}}
+@media(prefers-reduced-motion:reduce){.toast,.card{transition:none}.card:hover{transform:none}}
+.req{display:grid;gap:12px;margin-top:12px}
+.req label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.req input:not([type=checkbox]):not([type=radio]),.req textarea,.req select{font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px;width:100%;box-sizing:border-box}
+.req input:focus,.req textarea:focus{outline:none;border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.req .fr2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px}
+.req fieldset{border:1px solid var(--line);border-radius:10px;padding:8px 12px 10px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:4px 12px}
+.req legend{font-weight:600;font-size:15px;padding:0 4px}
+.req .chk{display:flex;align-items:center;gap:8px;font-weight:400;min-height:36px}
+.req small{font-weight:400;color:var(--mute)}
+.req .chk input{width:18px;height:18px;accent-color:var(--c)}
+.req .hp{position:absolute;left:-9999px}
+.req .send{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:600;font-size:16px;padding:11px 18px;border:0;border-radius:12px;background:var(--c);color:#fff;min-height:44px;cursor:pointer}
+.req .send:hover{filter:brightness(1.1)}
+.req .send svg.i{width:18px;height:18px}
+.req .fnote{margin:0;color:var(--mute);font-size:14px}
+.req .bad{border-color:#c62828!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+<symbol id="i-slides" viewBox="0 0 24 24"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0z"/></symbol>
+<symbol id="i-dna" viewBox="0 0 24 24"><path d="M2 15c6.7-6 13.3 0 20-6"/><path d="M9 22c1.8-2 2.5-4 2.8-6"/><path d="M15 2c-1.8 2-2.5 4-2.8 6"/><path d="m17 6-2.5-2.5M14 8l-1-1M7 18l2.5 2.5M3.5 14.5l.5.5M20 9l.5.5M6.5 12.5l1 1M16.5 10.5l1 1M10 16l1.5 1.5"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 12 0v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-term" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6M12 19h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></symbol>
+<symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.2-.8-2-2-2H4c-1.2 0-2 .8-2 2v6c0 1.2.8 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 0-1 1v3c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.2-.8-2-2-2h-4c-1.2 0-2 .8-2 2v6c0 1.2.8 2 2 2h.8c0 2.2.2 4-2.8 4v3c0 1 0 1 1 1z"/></symbol>
+<symbol id="i-cc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10.5 9.8a3 3 0 1 0 0 4.4M17 9.8a3 3 0 1 0 0 4.4"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8a5 5 0 0 1-6 0z"/><path d="m2 16 3-8 3 8a5 5 0 0 1-6 0z"/><path d="M7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M3 12h5M8 5v14M8 5h6M8 19h6M14 2v6M14 2h7M14 8h7M14 16h7"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10A15 15 0 0 1 12 2z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+</svg>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="#inicio"><i><b style="background:var(--ha)"></b><b style="background:var(--hc)"></b><b style="background:var(--hg)"></b><b style="background:var(--ht)"></b></i>Bioinformática en el aula</a>
+    <nav aria-label="Secciones">
+      <a href="#inicio" style="--nc:var(--k2)"><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></a>
+      <a href="#modulo" style="--nc:var(--k1)"><svg class="i"><use href="#i-book"/></svg><span>Módulo</span></a>
+      <a href="#complementarias" style="--nc:var(--k2)"><svg class="i"><use href="#i-db"/></svg><span>Complementarias</span></a>
+      <a href="#ampliacion" style="--nc:var(--k4)"><svg class="i"><use href="#i-code"/></svg><span>Python</span></a>
+      <a href="#proyecto" style="--nc:var(--k0)"><svg class="i"><use href="#i-user"/></svg><span>El proyecto</span></a>
+      <a href="#contacto" style="--nc:var(--k3)"><svg class="i"><use href="#i-mail"/></svg><span>Contacto</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ========== INICIO ========== -->
+<section data-view="inicio" data-c="--s0">
+  <div class="band hero"><div class="wrap">
+    <h1>Bioinformática en el aula</h1>
+    <p class="lead">Materiales para aprender genética con las mismas bases de datos que usa la investigación: del genoma humano a los árboles filogenéticos. Para profesorado y alumnado de ESO y Bachillerato.</p>
+    <div class="fig" id="chromo" aria-label="Cromatograma de secuenciación; debajo, el módulo dibujado como un gen cuyos exones son la introducción, las cuatro unidades y el reto final"><svg id="chromoSvg" role="img"></svg></div>
+    <div class="stats">
+      <div><span class="ic" style="background:var(--ha);color:#063"><svg class="i"><use href="#i-dna"/></svg></span><p style="margin:0"><b>4 unidades</b><span>más introducción y reto final</span></p></div>
+      <div><span class="ic" style="background:var(--hc);color:#0a2a6b"><svg class="i"><use href="#i-edit"/></svg></span><p style="margin:0"><b>16</b><span>prácticas Explora, Analiza, Investiga</span></p></div>
+      <div><span class="ic" style="background:var(--hg);color:#5a3a00"><svg class="i"><use href="#i-book"/></svg></span><p style="margin:0"><b>1 guía</b><span>única para el profesorado</span></p></div>
+      <div><span class="ic" style="background:var(--ht);color:#5c0a0a"><svg class="i"><use href="#i-layers"/></svg></span><p style="margin:0"><b class="wr">En PDF o en Moodle</b><span>prácticas para imprimir o hacer en línea</span></p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>¿Por dónde empiezo?</h2>
+    <div class="who">
+      <div class="card" style="--wc:var(--k0)"><span class="tile" style="background:var(--k0)"><svg class="i"><use href="#i-book"/></svg></span><h3>Soy docente</h3>
+        <ul><li>Pide la guía del profesorado: currículo, evaluación y demostración paso a paso de cada unidad.</li><li>Proyecta los vídeos y las diapositivas en clase.</li><li>Imprime las prácticas o carga el curso en tu Moodle.</li></ul>
+        <div class="btns"><a class="btn s" href="#proyecto"><svg class="i"><use href="#i-mail"/></svg>Solicitar la guía</a><a class="btn" href="#modulo">Materiales del módulo <svg class="i"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="card" style="--wc:var(--k1)"><span class="tile" style="background:var(--k1)"><svg class="i"><use href="#i-search"/></svg></span><h3>Soy estudiante</h3>
+        <ul><li>Mira el vídeo de la unidad antes o después de clase.</li><li>Haz las prácticas Explora, Analiza e Investiga.</li><li>Elige un gen para el reto final y investígalo.</li></ul>
+        <div class="btns"><a class="btn s" href="#unidades"><svg class="i"><use href="#i-play"/></svg>Vídeos y prácticas</a><a class="btn" href="#reto">Reto final <svg class="i"><use href="#i-arrow"/></svg></a></div></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <h2>Más allá del módulo</h2>
+    <div class="grid">
+      <div class="card"><span class="tile" style="background:var(--c)"><svg class="i"><use href="#i-db"/></svg></span><h3>Prácticas complementarias</h3><p>Ensembl, las bases de datos del NCBI y un caso de diagnóstico genético para ampliar cada unidad.</p><a class="btn" href="#complementarias">Abrir <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      <div class="card"><span class="tile" style="background:var(--t)"><svg class="i"><use href="#i-code"/></svg></span><h3>Ampliación con Python</h3><p>Programación en Colab, estadística y aprendizaje automático, aparte del módulo y opcional.</p><a class="btn" href="#ampliacion">Abrir <svg class="i"><use href="#i-arrow"/></svg></a></div>
+      <div class="card"><span class="tile" style="background:var(--hero)"><svg class="i"><use href="#i-user"/></svg></span><h3>Sobre el proyecto</h3><p>Autoría, licencia abierta, cómo citar los materiales y contacto para el profesorado.</p><a class="btn" href="#proyecto">Abrir <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ========== MÓDULO ========== -->
+<section data-view="modulo" data-c="--s1">
+  <div class="band hero" style="--sh:var(--s1)"><div class="wrap phead">
+    <span class="big"><svg class="i"><use href="#i-book"/></svg></span>
+    <div><h1>Módulo para ESO y Bachillerato</h1>
+    <p class="lead" style="margin-bottom:0">Una introducción, cuatro unidades y un reto final. Todo funciona en papel o en cualquier Moodle.</p></div>
+  </div></div>
+
+  <div class="band"><div class="wrap two">
+    <div class="panel">
+      <div class="ph"><span class="tile" style="background:var(--p)"><svg class="i"><use href="#i-book"/></svg></span><h2>Guía del profesorado</h2></div>
+      <p>Un único documento con el marco del módulo (currículo, conexiones con otras materias, escenarios, atención a la diversidad y evaluación) y un capítulo por unidad.</p>
+      <div class="dl"><a class="big2" href="#proyecto"><svg class="i"><use href="#i-mail"/></svg>Solicitar la guía</a><span>Solo para profesorado. Se envía en PDF y en formato editable.</span></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="tile" style="background:var(--c)"><svg class="i"><use href="#i-chart"/></svg></span><h2>Evaluación</h2></div>
+      <p>Cada cuestionario se hace una sola vez. Aprobar es asequible; subir nota exige las prácticas más exigentes.</p>
+      <div class="weights" id="weights"></div>
+      <div class="legend" id="legend"></div>
+      <div class="note"><svg class="i"><use href="#i-lock"/></svg><span>La guía, los solucionarios y la copia de Moodle llevan las respuestas y no se publican abiertamente. El profesorado puede pedirlos desde <a href="#proyecto">El proyecto</a>.</span></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="unidades" style="padding-top:0"><div class="wrap">
+    <h2>Unidades y materiales</h2>
+    <p class="lead" style="margin-top:4px">Qué se trabaja en cada unidad y todo lo que necesitas para llevarla al aula.</p>
+    <div id="unitList"></div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="panel" id="moodle">
+      <div class="ph"><span class="tile" style="background:#e37b00"><svg class="i"><use href="#i-layers"/></svg></span><h2>Curso para Moodle</h2></div>
+      <p>Copia de seguridad (.mbz) con los cuestionarios de todas las unidades, la ponderación ya configurada y retroalimentación en las preguntas abiertas. Se restaura en Aules o en cualquier Moodle.</p>
+      <ul class="files" id="mbzFiles"></ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- ========== COMPLEMENTARIAS ========== -->
+<section data-view="complementarias" data-c="--s2">
+  <div class="band hero" style="--sh:var(--s2)"><div class="wrap phead">
+    <span class="big"><svg class="i"><use href="#i-db"/></svg></span>
+    <div><h1>Prácticas complementarias</h1>
+    <p class="lead" style="margin-bottom:0">No forman parte del módulo, pero encajan con sus unidades: para alumnado que va más rápido, para atender a la diversidad o para dedicar más sesiones a un tema.</p></div>
+  </div></div>
+  <div class="band"><div class="wrap"><div class="grid" id="compList" style="margin-top:0"></div></div></div>
+</section>
+
+<!-- ========== AMPLIACIÓN ========== -->
+<section data-view="ampliacion" data-c="--s3">
+  <div class="band hero" style="--sh:var(--s3)"><div class="wrap phead">
+    <span class="big"><svg class="i"><use href="#i-code"/></svg></span>
+    <div><h1>Ampliación opcional con Python y datos</h1>
+    <p class="lead" style="margin-bottom:0">Fuera del módulo. Para llevar la bioinformática hacia la programación, sobre todo en Bachillerato o junto con Tecnología y Digitalización.</p></div>
+  </div></div>
+  <div class="band"><div class="wrap"><div class="grid" id="pyList" style="margin-top:0"></div></div></div>
+</section>
+
+<!-- ========== SOBRE ========== -->
+<section data-view="proyecto" data-c="--s4">
+  <div class="band hero" style="--sh:var(--s4)"><div class="wrap phead">
+    <span class="big"><svg class="i"><use href="#i-user"/></svg></span>
+    <div><h1>Sobre el proyecto</h1>
+    <p class="lead" style="margin-bottom:0">Bioinformática en el aula nace en un instituto de Dénia para que profesorado y alumnado trabajen la genética con datos reales, en cualquier centro y sin coste.</p></div>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div class="panel">
+      <div class="ph"><span class="tile" style="background:var(--p)"><svg class="i"><use href="#i-user"/></svg></span><h3>Autoría</h3></div>
+      <p>José Luis Sánchez Sánchez, profesor de Biología y Geología en Secundaria, máster en Bioinformática. Imparte formación para docentes sobre este tema en el CEFIRE de la Comunitat Valenciana.</p>
+      <div class="ph" style="margin-top:22px"><span class="tile" style="background:var(--c)"><svg class="i"><use href="#i-mail"/></svg></span><h3>Solicitar la guía y acceso docente</h3></div>
+      <p>Para pedir la guía del profesorado, los solucionarios o la copia de Moodle, escribe desde este formulario. Para opiniones y sugerencias está <a href="#contacto">Contacto</a>. Se envían solo a profesorado.</p>
+      <!-- FormSubmit: al publicar, poner action="https://formsubmit.co/CODIGO" (código que da FormSubmit tras activar) -->
+      <form class="req" id="reqForm" method="POST" action="" target="_blank" novalidate>
+        <div class="fr2">
+          <label>Nombre y apellidos<input name="nombre" required autocomplete="name"></label>
+          <label>Correo electrónico<input name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <label>Centro educativo y localidad<input name="centro" required></label>
+        <fieldset><legend>¿Qué solicitas?</legend>
+          <label class="chk"><input type="checkbox" name="solicita" value="Guía del profesorado">Guía del profesorado</label>
+          <label class="chk"><input type="checkbox" name="solicita" value="Solucionarios">Solucionarios</label>
+          <label class="chk"><input type="checkbox" name="solicita" value="Copia de Moodle (.mbz)">Copia de Moodle (.mbz)</label>
+          <label class="chk"><input type="checkbox" name="solicita" value="Otra cosa / consulta">Otra cosa o consulta</label>
+        </fieldset>
+        <label>Mensaje<textarea name="mensaje" rows="4" placeholder="Curso y materia en que lo usarás, dudas o propuestas"></textarea></label>
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="Bioinformática en el aula: solicitud desde la web">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="send"><svg class="i"><use href="#i-mail"/></svg>Enviar solicitud</button>
+        <p class="fnote">Los datos solo se usan para responder a tu solicitud.</p>
+      </form>
+      <div class="ph" style="margin-top:22px"><span class="tile" style="background:var(--a)"><svg class="i"><use href="#i-history"/></svg></span><h3>Versiones</h3></div>
+      <p><b>1.0</b>, diciembre de 2026. Guía única del profesorado, prácticas Explora, Analiza e Investiga en papel y en Moodle, ética de la unidad 3, árbol a mano de la unidad 4 y reto final.</p>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="tile" style="background:var(--t)"><svg class="i"><use href="#i-cc"/></svg></span><h3>Licencia</h3></div>
+      <p>Materiales con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">Creative Commons Reconocimiento-CompartirIgual 4.0</a>: puedes usarlos, adaptarlos y compartirlos citando la autoría y manteniendo la misma licencia.</p>
+      <div class="ph" style="margin-top:22px"><span class="tile" style="background:var(--g)"><svg class="i"><use href="#i-quote"/></svg></span><h3>Cómo citar</h3></div>
+      <p class="cite" id="cita">Sánchez Sánchez, J. L. (2026). Bioinformática en el aula: módulo interdisciplinar para ESO y Bachillerato (versión 1.0). https://joseludenia.github.io/bioinformatica-en-el-aula/</p>
+      <button id="copyCite" type="button"><svg class="i"><use href="#i-copy"/></svg>Copiar la cita</button>
+    </div>
+  </div></div>
+</section>
+
+<section data-view="contacto" data-c="--s1">
+  <div class="band hero" style="--sh:var(--s1)"><div class="wrap phead">
+    <span class="big"><svg class="i"><use href="#i-mail"/></svg></span>
+    <div><h1>Contacto</h1>
+    <p class="lead" style="margin-bottom:0">¿Has usado los materiales en clase? Cuéntanos qué te ha parecido, qué mejorarías o si has encontrado algún error. Escribe tanto si eres docente como si eres estudiante.</p></div>
+  </div></div>
+  <div class="band"><div class="wrap two">
+    <div class="panel">
+      <div class="ph"><span class="tile" style="background:var(--c)"><svg class="i"><use href="#i-mail"/></svg></span><h3>Opiniones y sugerencias</h3></div>
+      <!-- FormSubmit: al publicar, poner el mismo action que en reqForm -->
+      <form class="req" id="opForm" method="POST" action="" target="_blank" novalidate>
+        <fieldset><legend>Soy</legend>
+          <label class="chk"><input type="radio" name="perfil" value="Docente" checked>Docente</label>
+          <label class="chk"><input type="radio" name="perfil" value="Estudiante">Estudiante</label>
+          <label class="chk"><input type="radio" name="perfil" value="Otro">Otro</label>
+        </fieldset>
+        <label>Tipo de mensaje<select name="tipo">
+          <option>Opinión</option><option>Sugerencia o propuesta</option><option>Error en un material</option><option>Otra cosa</option>
+        </select></label>
+        <label>Mensaje<textarea name="mensaje" rows="5" required placeholder="Si es un error, indica la unidad y el material"></textarea></label>
+        <div class="fr2">
+          <label>Nombre <small>(opcional)</small><input name="nombre" autocomplete="name"></label>
+          <label>Correo <small>(si quieres respuesta)</small><input name="email" type="email" autocomplete="email"></label>
+        </div>
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" value="Bioinformática en el aula: opinión o sugerencia">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="send"><svg class="i"><use href="#i-mail"/></svg>Enviar</button>
+        <p class="fnote">Los datos solo se usan para leer y responder tu mensaje.</p>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="tile" style="background:var(--k0)"><svg class="i"><use href="#i-book"/></svg></span><h3>¿Eres docente y quieres la guía?</h3></div>
+      <p>La guía del profesorado, los solucionarios y la copia de Moodle se piden con el formulario de solicitud, en <a href="#proyecto">El proyecto</a>.</p>
+      <a class="btn" href="#proyecto" style="--co:var(--k0)"><svg class="i"><use href="#i-mail"/></svg>Solicitar la guía</a>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:26px"><div class="wrap">
+  <span><b>Bioinformática en el aula</b> · CC BY-SA 4.0</span>
+  <span>Los materiales se abren en Google Drive.</span>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const C={a:'var(--a)',c:'var(--c)',g:'var(--g)',t:'var(--t)',p:'var(--p)'};
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const EXT={PDF:['#c2352b','file'],ODT:['#1f6fb5','file'],PPTX:['#c75a1c','slides'],ODP:['#7a4fb3','slides'],MBZ:['#e37b00','layers'],'VÍDEO':['#c4162a','play'],ELPX:['#2b8a6e','globe'],FASTA:['#3f5a7a','dna']};
+const f=(ext,name,note)=>`<li><a class="file" href="#"><span class="fi" style="background:${EXT[ext][0]}">${ic(EXT[ext][1])}</span>${name}<small>${note?note+' · ':''}<b>${ext}</b></small></a></li>`;
+const PR=[['Explora','search',C.a],['Analiza','chart',C.c],['Investiga','flask',C.t]];
+
+const units=[
+ {id:'u0',n:'Introducción',col:C.p,ico:'compass',t:'¿Qué es la bioinformática?',tool:['Vídeo','yourgenome'],d:'Vídeo, infografía y actividades en grupo con secuencias reales para situar al alumnado antes de abrir ninguna base de datos.',files:[['ELPX','Paquete eXeLearning de la introducción',''],['PDF','Cuestionario de la introducción','papel'],['PDF','Capítulo de la guía','']],noPrac:true},
+ {id:'u1',n:'Unidad 1',col:C.a,ico:'dna',t:'Genoma, cromosomas y genes',tool:['Genome Data Viewer','NCBI'],d:'Recorrer el genoma humano: cromosomas, posición y tamaño de los genes, exones e intrones.'},
+ {id:'u2',n:'Unidad 2',col:C.c,ico:'scroll',t:'Expresión génica',tool:['NCBI Gene','Protein'],d:'Del gen a la proteína con el ejemplo de la lipasa pancreática: transcritos, secuencia codificante y traducción.',extra:['flask','Ampliación para 2.º de Bachillerato: el gen F8 y la coagulación','La misma lógica aplicada al factor VIII y la hemofilia A, con guía y diapositivas propias.']},
+ {id:'u3',n:'Unidad 3',col:C.t,ico:'steth',t:'Mutaciones y enfermedades',tool:['ClinVar','dbSNP'],d:'Buscar variantes y su significado clínico con casos de osteogénesis imperfecta y porfiria.',extra:['scale','Ética: «El test de Laura»','Una variante de significado incierto en BRCA2 y un debate con tarjetas de rol. Se hace en clase, en papel o en Moodle.'],ef:[['PDF','Ficha del alumnado: El test de Laura',''],['PDF','Tarjetas de rol','imprimir']]},
+ {id:'u4',n:'Unidad 4',col:C.g,ico:'tree',t:'Comparación de secuencias y filogenia',tool:['EMBOSS Needle','BLASTP'],d:'Alinear secuencias, interpretar identidad y E-value, y reconstruir parentescos entre especies.',extra:['tree','Árbol UPGMA a mano','Construir un árbol a partir de una matriz de distancias con lápiz y papel: se empieza en clase y se termina en casa.'],ef:[['PDF','Ficha del árbol a mano',''],['FASTA','Secuencias de la unidad','6 archivos']]},
+ {id:'reto',n:'Reto final',short:'Reto'}
+];
+
+const FU=id=>`https://drive.google.com/file/d/${id}/view`,FO=id=>`https://drive.google.com/drive/folders/${id}`;
+const dd=(t,c,i,h)=>h?`<a class="d" href="${h}" target="_blank" rel="noopener" style="--dc:var(${c})">${i?ic(i):''}${t}</a>`:`<a class="d file" href="#" title="Enlace pendiente" style="--dc:var(${c})">${i?ic(i):''}${t}</a>`;
+const mat=(l,b)=>`<div class="mrow"><span>${l}</span><div>${b}</div></div>`;
+/* Enlaces de Google Drive (carpeta CURSO BIOINFORMATICA 2027 / PRACTICAS ALUMNADO) */
+const L={
+ u0:{v:'16yZplIbH9TlKotiuRKEhnVRu0k-z4Cyb',q:'1USn-tTDy3TrSyDovK2ChvYIKJonvlgEM'},
+ u1:{v:'1VPw5c6887sJ3-1wnyofvKolqf4zhWVPS',pp:'1tynxPdAAmhx2-BjLWDaKZzNo-vXknsE8',od:'1KfaZzP_h3TktoLuUnG358wn6h6mZH5IY',e:'1rw-4JRl8eaAJzSmZrHqCqIc_6avNQKx9',a:'1Hwm-LLwmjRarldaHK4ZT98Tn12UzU6eP',i:'1GWYUB3rSHrdZqylgY4cMQsh39vhz19S1'},
+ u2:{v:'1yMBb2TTtjdREFeKm4WcWPaa-P9EoAgFa',pp:'1sagiEyLWq8xzsXX9gJ3EDshQwcgqwpkL',od:'1w9zdlZEZ3VvWIIqTuR6czr6Qh3ILZA4v',e:'1QBpzUKIS807_fe8fWRbX6fe_SplvhGuQ',a:'1mgTKBBNYTW_ddDt1reGS2QCoqPZmDA8F',i:'1sROsiN73Ygu22vjQuv_NmKakZluF3h7b'},
+ u2a:{pp:'1Br_Hm0OqtNV6pB2fndn33HvGZknlpoy3',od:'1sONtAvqkCFDuPv_iQKSeKQRvCDJcq0fJ',e:'10iGwYbY-Q5_GomOG2RHTcOph0b3ME3er',a:'1gTuSU1N5TkKIHWQLCJlOSeRkGFKlXp2j',i:'1RUCUQXbta-2S5itlI94oz-470Pa4NT34'},
+ u3:{v:'149cx5nhvS-GWE6xMFXurMxlpn7RDkCRT',pp:'1Y-T3XC4Xpp8FzOcrcKZAslEp8syWOC1a',od:'1gObSxSsKXDBMQZn764t7AZrKPDqEVel9',e:'16tOqp54kQ1nXbOeY4KXGAgztKRwgkmX1',a:'12fU1TkF5066Q9gLVN_9Enou3fE3rlTuy',i:'1qEjqlafRaLp3Jxmxa3nZ7n4WTK12-kK1',et:'1QJh4gjVAuUe4xT-pM10xlu3GjgptDGUy',tr:'1VS5lN9kUVkEMy8LRUg7Il8hxfHD2mn-s'},
+ u4:{v:'1BH0nvSlUJkd0WuphBkMh2xl66r7yNa2X',pp:'1i866xVxJgFYIIBNlXSMohbAZnrSOF1Ra',od:'1kNeG1ShgOvgmL32giOt3VoVNmvrM7KGo',e:'1NJeWPESazpoY8PX5QhE3vXtzb2Xm6W60',a:'1-XdQy1DDbPg1HVKm4g5-5NC02ugZ5f7P',i:'1CbY735VMhhn61wmsHtmeRaLhHBaERuDU',ar:'1Vhj08DXLqC5evilJDux1M2XkYP17Rkmm',fa:'1eD7mQqnrp3nGLLJJbySdY0TV0I0mmvpj'},
+ reto:{eso:'1F4OChmQU0lladQeKgNAHchuc8w5nUvM2',ba:'14FLnlb-Qp4l3n0vcWEybc_ocrZhBLFhl',ge:'1ul7vHTxMfIgO77oLK3C99wb1mpYY-rDe',ru:'1CVtHip8_1HcMLawLh2sErOjzylsdM1b9'}};
+const lk=(k,f)=>L[k][f]?FU(L[k][f]):'';
+const VID=k=>dd('Vídeo','--k3','play',lk(k,'v')),DIA=k=>dd('pptx','--k4','slides',lk(k,'pp'))+dd('odp','--k4','slides',lk(k,'od'));
+const PRA=k=>dd('Explora','--k1','search',lk(k,'e'))+dd('Analiza','--k2','chart',lk(k,'a'))+dd('Investiga','--k0','flask',lk(k,'i'));
+const MAT={u0:mat('Vídeo',VID('u0'))+mat('Práctica',dd('Cuestionario','--k1','edit',lk('u0','q')))};
+for(const k of ['u1','u2','u3','u4'])MAT[k]=mat('Vídeo',VID(k))+mat('Diapositivas',DIA(k))+mat('Prácticas',PRA(k));
+MAT.u4+=mat('Secuencias FASTA',[['Problema 1','1EQvX6d3zhtwedTRRRX1Aa3gEnqoGfDei'],['Receptor de glucocorticoides','1X1sYOT66ID-pNK4TNYhbHxKhKLOhJhuj'],['Insulina','1AMNV23vgaET_MNkysBnInTUsc2tOEt1q'],['Frutales (cloroplasto)','1CFkcvxw_zavj68Kdtz2SPq91Wi_NP_n6'],['ACTB','1NreNVTCTnzA0nDbpl1EgpByiYXtFxoPb'],['MC1R','1AOZtrKL6fXpgqyymCt--ambCo3ZEq2_O']].map(x=>dd(x[0],'--k4','dna',FU(x[1]))).join(''));
+const EXB={
+ u2:mat('Diapositivas',DIA('u2a'))+mat('Prácticas',PRA('u2a')),
+ u3:mat('Actividad',dd('Ficha','--k0','file',lk('u3','et'))+dd('Tarjetas de rol','--k0','user',lk('u3','tr'))),
+ u4:mat('Actividad',dd('Ficha del árbol','--k4','tree',lk('u4','ar')))};
+const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:'#5b6b8c',ico:'trophy',tool:['14 genes','ESO y Bachillerato'],d:'Un miniproyecto de cierre: cada grupo escoge un gen y lo investiga con las herramientas del módulo.'};
+document.getElementById('unitList').innerHTML=[...units.slice(0,5),reto].map(u=>`<article class="unit" id="${u.id}" style="--uc:${u.col}">
+   <div><div class="uh"><span class="tile">${ic(u.ico)}</span><div><span class="num">${u.n}</span><h3>${u.t}</h3></div></div>
+   <p>${u.d}</p></div>
+   <div class="mats">${u.id==='reto'?mat('Fichas',dd('ESO','--k2','file',lk('reto','eso'))+dd('Bachillerato','--k2','file',lk('reto','ba')))+mat('Apoyo',dd('Genes y preguntas','--k2','dna',lk('reto','ge'))+dd('Rúbrica','--k2','chart',lk('reto','ru'))):MAT[u.id]}</div>
+   ${u.extra?`<div class="extra"><span class="fi">${ic(u.extra[0])}</span><div style="flex:1"><h4>${u.extra[1]}</h4><p>${u.extra[2]}</p><div class="mats" style="margin-top:8px">${EXB[u.id]}</div></div></div>`:''}</article>`).join('');
+
+document.getElementById('mbzFiles').innerHTML=f('MBZ','Copia de seguridad del curso','acceso docente');
+
+const W8=[['Introducción',10,C.p],['Explora',35,C.a],['Analiza',30,C.c],['Investiga',25,C.t]];
+document.getElementById('weights').innerHTML=W8.map(w=>`<div style="flex:${w[1]};background:${w[2]}">${w[1]} %</div>`).join('');
+document.getElementById('legend').innerHTML=W8.map(w=>`<span><span class="dot" style="background:${w[2]}"></span>${w[0]} ${w[1]} %</span>`).join('');
+
+const comp=[
+ ['Navegador genómico','globe','Ensembl','6 prácticas','Explorar genes, transcritos y variantes en otro navegador del genoma.','unidades 1 y 2',C.a],
+ ['Bases de datos biológicas','db','NCBI y BLAST','3 prácticas','Buscar secuencias y compararlas con BLAST, paso a paso.','la unidad 4',C.g],
+ ['Diagnóstico genético','steth','ClinVar','1 práctica','Un caso clínico para interpretar una variante como lo haría un laboratorio.','la unidad 3',C.t]];
+document.getElementById('compList').innerHTML=comp.map(c=>`<div class="card"><span class="tile" style="background:${c[6]}">${ic(c[1])}</span><span class="num"><span class="dot" style="background:${c[6]}"></span>Encaja con ${c[5]}</span><h3>${c[0]}</h3><p>${c[4]}</p><div>${[c[2],c[3]].map(t=>`<span class="tag">${t}</span>`).join('')}</div><a class="btn file" href="#">Ver prácticas ${ic('arrow')}</a></div>`).join('');
+const py=[
+ ['Introducción a Python','term','8 prácticas en Google Colab, desde cero.','Colab',C.c],
+ ['Actividades con Python','code','9 actividades aplicadas a secuencias y datos biológicos.','Colab',C.p],
+ ['Calculadora de ADN','calc','Un proyecto completo con interfaz gráfica en Tkinter.','Proyecto',C.a],
+ ['Estadística descriptiva','chart','12 temas para analizar datos con Python.','Datos',C.g],
+ ['Aprendizaje automático','cpu','Primeros modelos de clasificación con datos biológicos.','Datos',C.t]];
+document.getElementById('pyList').innerHTML=py.map(p=>`<div class="card"><span class="tile" style="background:${p[4]}">${ic(p[1])}</span><h3>${p[0]}</h3><p>${p[2]}</p><div><span class="tag">${p[3]}</span></div><a class="btn file" href="#">Abrir ${ic('arrow')}</a></div>`).join('');
+
+/* ---- cromatograma ---- */
+const svg=document.getElementById('chromoSvg');
+const box=document.getElementById('chromo');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const BASES='ATGGCCCTGTGGATGCGCCTCCTGCCCCTGCTGGCGCTGCTGGCCCTCTGGGGACCTGACCCAGCCGCAGCCTTTGTGAACCAACACCTGTGCGGCTCACACCTGGTGGAAGCTCTCTACCTAGTGTGCGGGGAACGAGGCTTCTTCTACACACCCAAGACC';
+const col={A:'var(--ha)',C:'var(--hc)',G:'var(--hg)',T:'var(--ht)'};
+const ucol=['#b48cff','var(--ha)','var(--hc)','var(--ht)','var(--hg)','#ffffff'];
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight;if(!W)return;
+  const narrow=W<520,step=narrow?16:19,n=Math.floor((W-8)/step);
+  const seq=BASES.slice(0,n).split('');seed=7;
+  const top=24,base=H-96,amp=base-top-6;
+  const hs=seq.map(()=>0.45+rnd()*0.55);
+  let lines='';
+  for(const b of 'ACGT'){let d=`M4 ${base}`;
+    for(let x=4;x<=W-4;x+=2){let y=0;
+      seq.forEach((s,i)=>{if(s!==b)return;const dx=(x-(4+step*(i+.5)))/(step*.28);y+=hs[i]*Math.exp(-dx*dx);});
+      d+=` L${x} ${(base-Math.min(1,y)*amp).toFixed(1)}`;}
+    lines+=`<path d="${d}" fill="none" stroke="${col[b]}" stroke-width="2.2" stroke-linejoin="round"/>`;}
+  const letters=seq.map((s,i)=>`<text x="${4+step*(i+.5)}" y="16" text-anchor="middle" fill="${col[s]}" font-family="JetBrains Mono,monospace" font-size="${narrow?12:14}" font-weight="500">${s}</text>`).join('');
+  const gy=H-44,gx0=8,gx1=W-8,gap=narrow?10:24,ex=units.length,ew=(gx1-gx0-gap*(ex+1))/ex;
+  const exons=units.map((u,i)=>{const x=gx0+gap+(ew+gap)*i;
+    const lab=narrow?(u.short||u.n.replace('Unidad ','U').replace('Introducción','Intro')):u.n;
+    return `<a href="#${u.id}"><rect x="${x}" y="${gy-14}" width="${ew}" height="28" rx="7" fill="${ucol[i]}"/>
+      <text x="${x+ew/2}" y="${gy+34}" text-anchor="middle" fill="#fff" font-family="Archivo,sans-serif" font-weight="700" font-size="${narrow?12:14}">${lab}</text></a>`}).join('');
+  svg.innerHTML=`${letters}<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(255,255,255,.3)"/>${lines}
+   <line x1="${gx0}" x2="${gx1}" y1="${gy}" y2="${gy}" stroke="rgba(255,255,255,.7)" stroke-width="2"/>
+   <path d="M${gx1-12} ${gy-6} L${gx1} ${gy} L${gx1-12} ${gy+6}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/>${exons}`;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+/* ---- rutas por hash ---- */
+const views=[...document.querySelectorAll('section[data-view]')].map(s=>s.dataset.view);
+const inner=units.map(u=>u.id).concat(['unidades','moodle']);
+const route=()=>{
+  let h=location.hash.slice(1),target=null;
+  if(inner.includes(h)){target=h;h='modulo';}
+  if(!views.includes(h))h='inicio';
+  document.querySelectorAll('section[data-view]').forEach(s=>{s.classList.toggle('on',s.dataset.view===h);if(s.dataset.view===h)document.documentElement.style.setProperty('--cur',`var(${s.dataset.c})`)});
+  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(target)setTimeout(()=>document.getElementById(target)?.scrollIntoView(),0);else window.scrollTo(0,0);
+  if(h==='inicio')draw();
+};
+window.addEventListener('hashchange',route);route();
+
+/* ---- enlaces pendientes y cita ---- */
+const toast=document.getElementById('toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600)};
+const rf=document.getElementById('reqForm');
+rf.addEventListener('submit',e=>{let ok=true;rf.querySelectorAll('[required]').forEach(f=>{const b=!f.value.trim()||(f.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.value));f.classList.toggle('bad',b);if(b)ok=false});
+if(!ok){e.preventDefault();say('Rellena nombre, correo y centro.');return}
+if(!rf.querySelector('[name=solicita]:checked')){e.preventDefault();say('Marca qué solicitas.');return}
+if(!rf.getAttribute('action')){e.preventDefault();say('Vista previa: el envío se activará al conectar el formulario.');return}
+setTimeout(()=>{rf.reset();say('Solicitud enviada. Gracias.')},300)});
+const of=document.getElementById('opForm');
+of.addEventListener('submit',e=>{const m=of.querySelector('[name=mensaje]'),em=of.querySelector('[name=email]');const bm=!m.value.trim(),be=em.value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value);m.classList.toggle('bad',bm);em.classList.toggle('bad',!!be);
+if(bm){e.preventDefault();say('Escribe tu mensaje.');return}
+if(be){e.preventDefault();say('Revisa el correo.');return}
+if(!of.getAttribute('action')){e.preventDefault();say('Vista previa: el envío se activará al publicar la web.');return}
+setTimeout(()=>{of.reset();say('Mensaje enviado. Gracias.')},300)});
+document.addEventListener('click',e=>{const a=e.target.closest('a.file');if(!a)return;e.preventDefault();say('Enlace pendiente: se activará al subir el archivo al repositorio.')});
+document.getElementById('copyCite').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById('cita').textContent);say('Cita copiada.')}catch(err){say('No se pudo copiar; selecciona el texto a mano.')}});
+}
+</script>
+</body>
+</html>
