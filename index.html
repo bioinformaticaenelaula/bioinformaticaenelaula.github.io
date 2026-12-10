@@ -447,7 +447,7 @@ const EXB={
  u2:mat('Diapositivas',DIA('u2a'))+mat('Prácticas',PRA('u2a')),
  u3:mat('Actividad',dd('Ficha','--k0','file',lk('u3','et'))+dd('Tarjetas de rol','--k0','user',lk('u3','tr'))),
  u4:mat('Actividad',dd('Ficha del árbol','--k4','tree',lk('u4','ar')))};
-const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:'#5b6b8c',ico:'trophy',tool:['14 genes','ESO y Bachillerato'],d:'Un miniproyecto de cierre: cada grupo escoge un gen y lo investiga con las herramientas del módulo.'};
+const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:'#5b6b8c',ico:'trophy',tool:['14 genes','ESO y Bachillerato'],d:'Un miniproyecto de cierre, opcional: cada grupo escoge un gen y lo investiga con las herramientas de las unidades que ha trabajado. Sirve para subir nota.'};
 document.getElementById('unitList').innerHTML=[...units.slice(0,5),reto].map(u=>`<article class="unit" id="${u.id}" style="--uc:${u.col}">
    <div><div class="uh"><span class="tile">${ic(u.ico)}</span><div><span class="num">${u.n}</span><h3>${u.t}</h3></div></div>
    <p>${u.d}</p></div>
