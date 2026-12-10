@@ -459,18 +459,30 @@ const W8=[['Introducción',10,C.p],['Explora',35,C.a],['Analiza',30,C.c],['Inves
 document.getElementById('weights').innerHTML=W8.map(w=>`<div style="flex:${w[1]};background:${w[2]}">${w[1]} %</div>`).join('');
 document.getElementById('legend').innerHTML=W8.map(w=>`<span><span class="dot" style="background:${w[2]}"></span>${w[0]} ${w[1]} %</span>`).join('');
 
+/* Carpeta «WEB BIOINFO AULA 1» (Drive): solo carpetas SIN solucionarios */
+const F=(t,c,i,id)=>dd(t,c,i,FO(id));
 const comp=[
- ['Navegador genómico','globe','Ensembl','6 prácticas','Explorar genes, transcritos y variantes en otro navegador del genoma.','unidades 1 y 2',C.a],
- ['Bases de datos biológicas','db','NCBI y BLAST','3 prácticas','Buscar secuencias y compararlas con BLAST, paso a paso.','la unidad 4',C.g],
- ['Diagnóstico genético','steth','ClinVar','1 práctica','Un caso clínico para interpretar una variante como lo haría un laboratorio.','la unidad 3',C.t]];
-document.getElementById('compList').innerHTML=comp.map(c=>`<div class="card"><span class="tile" style="background:${c[6]}">${ic(c[1])}</span><span class="num"><span class="dot" style="background:${c[6]}"></span>Encaja con ${c[5]}</span><h3>${c[0]}</h3><p>${c[4]}</p><div>${[c[2],c[3]].map(t=>`<span class="tag">${t}</span>`).join('')}</div><a class="btn file" href="#">Ver prácticas ${ic('arrow')}</a></div>`).join('');
+ ['Navegador genómico','globe','Ensembl','6 prácticas','Temas de teoría y prácticas guiadas con vídeo de demostración para explorar genes, transcritos y variantes en Ensembl.','las unidades 1 a 4',C.a,
+  mat('Teoría',F('Temas y vídeos','--k3','book','1rUWyEojM62JJZOFr570wIF4VIuehUdrS'))+mat('Prácticas',F('Prácticas y demos','--k1','search','15G4_wmwv4uHMbCvhsHmpTAr4yg1SBoVT'))],
+ ['Bases de datos biológicas','db','NCBI, BLAST, UniProt y PDB','Varias prácticas','Buscar genes y proteínas en las grandes bases de datos y comparar secuencias con BLAST.','la unidad 4',C.g,
+  mat('Empezar',F('Un paseo por el NCBI','--k1','search','1vXov9jSug6JhPu19PRvI_qcl7HDbpm-S'))+mat('Prácticas',F('BLAST, UniProt y PDB','--k2','db','1IrTzyirhtOnwzGOniqXochWhFocbDljq')+F('Más bases de datos','--k2','db','1_OJncZmxcc9axpyMQ97-47_vUsOtBXqU'))],
+ ['Diagnóstico genético','steth','ClinVar','1 práctica','Un caso clínico para interpretar una variante como lo haría un laboratorio.','la unidad 3',C.t,
+  mat('Práctica',F('Caso y vídeos','--k0','flask','1uxnEUxnXw2xX95GMExHkQUQw8kwgenTD'))]];
+document.getElementById('compList').innerHTML=comp.map(c=>`<div class="card" style="--uc:${c[6]}"><span class="tile" style="background:${c[6]}">${ic(c[1])}</span><span class="num"><span class="dot" style="background:${c[6]}"></span>Encaja con ${c[5]}</span><h3>${c[0]}</h3><p>${c[4]}</p><div>${[c[2],c[3]].map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="mats" style="margin-top:8px">${c[7]}</div></div>`).join('');
 const py=[
- ['Introducción a Python','term','8 prácticas en Google Colab, desde cero.','Colab',C.c],
- ['Actividades con Python','code','9 actividades aplicadas a secuencias y datos biológicos.','Colab',C.p],
- ['Calculadora de ADN','calc','Un proyecto completo con interfaz gráfica en Tkinter.','Proyecto',C.a],
- ['Estadística descriptiva','chart','12 temas para analizar datos con Python.','Datos',C.g],
- ['Aprendizaje automático','cpu','Primeros modelos de clasificación con datos biológicos.','Datos',C.t]];
-document.getElementById('pyList').innerHTML=py.map(p=>`<div class="card"><span class="tile" style="background:${p[4]}">${ic(p[1])}</span><h3>${p[0]}</h3><p>${p[2]}</p><div><span class="tag">${p[3]}</span></div><a class="btn file" href="#">Abrir ${ic('arrow')}</a></div>`).join('');
+ ['Introducción a Python','term','Apuntes, cuadernos de Colab y vídeos para empezar a programar desde cero.','Colab',C.c,
+  mat('Material',F('Apuntes y actividades','--k1','book','1dzmoBu-nfoYColIA8eyFVcRsvdRz-RAf')+F('Vídeos','--k3','play','1Ak2vqn5knn8GXPb2VukTl0UlHgUWaKW7'))],
+ ['Actividades con Python','code','Ejercicios y prácticas aplicados a secuencias y datos biológicos.','Colab',C.p,
+  mat('Material',F('Ejercicios','--k1','edit','1NMRYro5y4503fLHG6_92dYUTb04oI9_2')+F('Prácticas','--k2','flask','1mfbrHA49GVYJ7YHuAZHt9EK7hE3zfDBs'))],
+ ['Calculadora de ADN','calc','Un proyecto completo: primero en Python y después con interfaz gráfica en Tkinter.','Proyecto',C.a,
+  mat('Material',F('Prácticas Python','--k1','code','1ubFIeqPoMlYMRtzAvWYnA2ky6lNtEcBN')+F('Prácticas Tkinter','--k2','calc','1OyxLhdrXU6zNgECNP_nabZnzeMWmwPAA')+F('Vídeos','--k3','play','1Tbsyf89wnqbcEWuHF9SA1Vorh4stld9Q'))],
+ ['Estructura de proteínas','dna','Descargar estructuras del PDB con Biopython y verlas en 3D con py3Dmol.','Colab',C.t,
+  mat('Material',F('Cuadernos y vídeo','--k1','dna','18QKuZtfXtdcMgfqqZMOzr_U6c5vdlZ0q'))],
+ ['Estadística descriptiva','chart','12 temas para analizar datos con Python, con prácticas y conjuntos de datos.','Datos',C.g,
+  mat('Material',F('Apuntes','--k1','book','1xsaQVEyYBJhnqohsiItIX_wO_xNVxSFU')+F('Prácticas','--k2','chart','1ZaNC-WUfHGgZ9KHmhkJ2jFtrJH4oQ61_')+F('Vídeos','--k3','play','1OQN58xIt3drSw9SB3NqIcgIR4Ugij21u')+F('Datos','--k4','db','19TBD8jQOHKKcHDM7zt40bPy_RvJqwALu'))],
+ ['Aprendizaje automático','cpu','Regresión, KNN, agrupamiento y redes neuronales con datos biológicos.','Datos',C.c,
+  mat('Material',F('Temas y cuadernos','--k1','cpu','1s_rsfwe91Na8gA3cdglNdzBB6u4r8a9G')+F('Redes neuronales','--k2','layers','1KpAKGKF2O56y3uYJuF6yMdNYxXQlu-_7'))]];
+document.getElementById('pyList').innerHTML=py.map(p=>`<div class="card" style="--uc:${p[4]}"><span class="tile" style="background:${p[4]}">${ic(p[1])}</span><h3>${p[0]}</h3><p>${p[2]}</p><div><span class="tag">${p[3]}</span></div><div class="mats" style="margin-top:8px">${p[5]}</div></div>`).join('');
 
 /* ---- cromatograma ---- */
 const svg=document.getElementById('chromoSvg');
