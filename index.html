@@ -451,7 +451,7 @@ const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:
 document.getElementById('unitList').innerHTML=[...units.slice(0,5),reto].map(u=>`<article class="unit" id="${u.id}" style="--uc:${u.col}">
    <div><div class="uh"><span class="tile">${ic(u.ico)}</span><div><span class="num">${u.n}</span><h3>${u.t}</h3></div></div>
    <p>${u.d}</p></div>
-   <div class="mats">${u.id==='reto'?mat('Fichas',dd('ESO','--k2','file',lk('reto','eso'))+dd('Bachillerato','--k2','file',lk('reto','ba')))+mat('Apoyo',dd('Genes y preguntas','--k2','dna',lk('reto','ge'))+dd('Rúbrica','--k2','chart',lk('reto','ru'))):MAT[u.id]}</div>
+   <div class="mats">${u.id==='reto'?mat('Fichas',dd('ESO','--k2','file',lk('reto','eso'))+dd('Bachillerato','--k2','file',lk('reto','ba')))+mat('Profesorado',`<a class="d" href="#proyecto" style="--dc:var(--k0)">${ic('lock')}Claves de los genes y rúbrica</a>`):MAT[u.id]}</div>
    ${u.extra?`<div class="extra"><span class="fi">${ic(u.extra[0])}</span><div style="flex:1"><h4>${u.extra[1]}</h4><p>${u.extra[2]}</p><div class="mats" style="margin-top:8px">${EXB[u.id]}</div></div></div>`:''}</article>`).join('');
 
 
