@@ -277,9 +277,13 @@ footer b{color:var(--on)}
     </div>
     <div class="panel">
       <div class="ph"><span class="tile" style="background:var(--c)"><svg class="i"><use href="#i-chart"/></svg></span><h2>Evaluación</h2></div>
-      <p>Cada cuestionario se hace una sola vez. Aprobar es asequible; subir nota exige las prácticas más exigentes.</p>
+      <p>Cada cuestionario se hace una sola vez. Aprobar es asequible; subir nota exige las prácticas más exigentes. La introducción es común a todos; de las unidades cuenta la media de las que se hayan trabajado, sean las que sean.</p>
+      <p style="margin:14px 0 0;font-weight:600">Nota del módulo</p>
       <div class="weights" id="weights"></div>
+      <p style="margin:14px 0 0;font-weight:600">Nota de cada unidad</p>
+      <div class="weights" id="weightsU"></div>
       <div class="legend" id="legend"></div>
+      <p style="margin:12px 0 0">El reto final es opcional y solo suma: hasta 1 punto más, sin pasar de 10.</p>
       <div class="note"><svg class="i"><use href="#i-lock"/></svg><span>La guía del profesorado (con las soluciones) y la copia de Moodle llevan las respuestas y no se publican abiertamente. El profesorado puede pedirlos desde <a href="#proyecto">El proyecto</a>.</span></div>
     </div>
   </div></div>
@@ -293,7 +297,7 @@ footer b{color:var(--on)}
   <div class="band" style="padding-top:0"><div class="wrap">
     <div class="panel" id="moodle">
       <div class="ph"><span class="tile" style="background:#e37b00"><svg class="i"><use href="#i-layers"/></svg></span><h2>Curso para Moodle</h2></div>
-      <p>Copia de seguridad (.mbz) con los cuestionarios de todas las unidades, la ponderación ya configurada y retroalimentación en las preguntas abiertas. Se restaura en Aules o en cualquier Moodle.</p>
+      <p>Copia de seguridad (.mbz) con los cuestionarios de todas las unidades, la ponderación ya configurada (introducción 10 %, media de las unidades 90 %) y retroalimentación en las preguntas abiertas. Se restaura en Aules o en cualquier Moodle.</p>
       <a class="btn" href="#proyecto" style="--co:#e37b00;margin-top:8px"><svg class="i"><use href="#i-mail"/></svg>Solicitar la copia de Moodle</a>
       <p style="color:var(--mute);font-size:20.5px;margin:8px 0 0">Solo para profesorado</p>
     </div>
@@ -457,9 +461,12 @@ document.getElementById('unitList').innerHTML=[...units.slice(0,5),reto].map(u=>
    ${u.extra?`<div class="extra"><span class="fi">${ic(u.extra[0])}</span><div style="flex:1"><h4>${u.extra[1]}</h4><p>${u.extra[2]}</p><div class="mats" style="margin-top:8px">${EXB[u.id]}</div></div></div>`:''}</article>`).join('');
 
 
-const W8=[['Introducción',10,C.p],['Explora',35,C.a],['Analiza',30,C.c],['Investiga',25,C.t]];
-document.getElementById('weights').innerHTML=W8.map(w=>`<div style="flex:${w[1]};background:${w[2]}">${w[1]} %</div>`).join('');
-document.getElementById('legend').innerHTML=W8.map(w=>`<span><span class="dot" style="background:${w[2]}"></span>${w[0]} ${w[1]} %</span>`).join('');
+const W8=[['Introducción',10,C.p],['Media de las unidades',90,'#5b6b8c']];
+const WU=[['Explora',40,C.a],['Analiza',35,C.c],['Investiga',25,C.t]];
+const bar=a=>a.map(w=>`<div style="flex:${w[1]};background:${w[2]}">${w[0]==='Introducción'?'':w[0]==='Media de las unidades'?'Media de las unidades · ':''}${w[1]} %</div>`).join('');
+document.getElementById('weights').innerHTML=bar(W8);
+document.getElementById('weightsU').innerHTML=bar(WU);
+document.getElementById('legend').innerHTML=[W8[0],...WU].map(w=>`<span><span class="dot" style="background:${w[2]}"></span>${w[0]} ${w[1]} %</span>`).join('');
 
 /* Carpeta Drive «Bioinformática en el aula – Complementarias (web)»: copias SIN soluciones (ids en complementarias_ids.txt) */
 const CO=id=>`https://colab.research.google.com/drive/${id}`;
