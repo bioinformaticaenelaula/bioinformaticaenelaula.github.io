@@ -297,7 +297,7 @@ footer b{color:var(--on)}
   <div class="band" style="padding-top:0"><div class="wrap">
     <div class="panel" id="moodle">
       <div class="ph"><span class="tile" style="background:#e37b00"><svg class="i"><use href="#i-layers"/></svg></span><h2>Curso para Moodle</h2></div>
-      <p>Copia de seguridad (.mbz) con los cuestionarios de todas las unidades, la ponderación ya configurada (introducción 10 %, media de las unidades 90 %) y retroalimentación en las preguntas abiertas. Se restaura en Aules o en cualquier Moodle.</p>
+      <p>Copia de seguridad (.mbz) con los cuestionarios de todas las unidades y del reto final, la ponderación ya configurada (introducción 10 %, media de las unidades 90 % y el reto como crédito extra) y retroalimentación en las preguntas abiertas. Se restaura en Aules o en cualquier Moodle.</p>
       <a class="btn" href="#proyecto" style="--co:#e37b00;margin-top:8px"><svg class="i"><use href="#i-mail"/></svg>Solicitar la copia de Moodle</a>
       <p style="color:var(--mute);font-size:20.5px;margin:8px 0 0">Solo para profesorado</p>
     </div>
@@ -453,7 +453,7 @@ const EXB={
  u2:mat('Diapositivas',DIA('u2a'))+mat('Prácticas',PRA('u2a')),
  u3:mat('Actividad',dd('Ficha','--k0','file',lk('u3','et'))+dd('Tarjetas de rol','--k0','user',lk('u3','tr'))),
  u4:mat('Actividad',dd('Ficha del árbol','--k4','tree',lk('u4','ar')))};
-const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:'#5b6b8c',ico:'trophy',tool:['14 genes','ESO y Bachillerato'],d:'Un miniproyecto de cierre, opcional: cada grupo escoge un gen y lo investiga con las herramientas de las unidades que ha trabajado. Sirve para subir nota.'};
+const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:'#5b6b8c',ico:'trophy',tool:['14 genes','ESO y Bachillerato'],d:'Un miniproyecto de cierre, opcional: cada grupo escoge un gen y lo investiga con las herramientas de las unidades que ha trabajado. Se hace con la ficha en papel o en su cuestionario de Moodle, y sirve para subir nota.'};
 document.getElementById('unitList').innerHTML=[...units.slice(0,5),reto].map(u=>`<article class="unit" id="${u.id}" style="--uc:${u.col}">
    <div><div class="uh"><span class="tile">${ic(u.ico)}</span><div><span class="num">${u.n}</span><h3>${u.t}</h3></div></div>
    <p>${u.d}</p></div>
