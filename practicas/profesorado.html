@@ -40,31 +40,37 @@ table.v th{background:#eef2fc}
 <main class="wrap">
 
 <section class="card">
-<h2><span class="n">1</span>Crea tu formulario</h2>
-<div id="tpl"></div>
-<ol>
-<li>Entra en <a href="https://docs.google.com/forms" target="_blank" rel="noopener">Google Forms</a> y crea un <strong>formulario en blanco</strong>. Ponle un título, por ejemplo «Notas de las prácticas de bioinformática».</li>
-<li>Añade cinco preguntas de tipo <strong>Respuesta corta</strong>, en este orden: <strong>Nombre</strong>, <strong>Grupo</strong>, <strong>Práctica</strong>, <strong>Nota</strong> y <strong>Código</strong>.</li>
-</ol>
-<p>Después, en la pestaña <strong>Configuración</strong>, dentro de <strong>Respuestas</strong>, deja desactivadas las opciones de recopilar correos, limitar a una respuesta y restringir a los usuarios de tu organización. Así el alumnado podrá enviarlo sin iniciar sesión. Por último, pulsa <strong>Publicar</strong>.</p>
+<h2><span class="n">1</span>Copia la plantilla</h2>
+<p>Pulsa el botón. Google te pedirá iniciar sesión, si no lo has hecho, y creará en tu Drive una copia del formulario con las cinco preguntas ya preparadas: Nombre, Grupo, Práctica, Nota y Código. La copia es tuya y solo tú ves sus respuestas.</p>
+<p><a class="btn" href="https://docs.google.com/forms/d/1PDjqh7AndXeZ3tl4bJGHXU841ttZ2Wn1lKwjcMNHf4E/copy" target="_blank" rel="noopener">Crear mi formulario de notas</a></p>
+<p class="note">Puedes cambiarle el título, pero no borres ni cambies las cinco preguntas.</p>
 </section>
 
 <section class="card">
-<h2><span class="n">2</span>Copia el enlace prerrellenado</h2>
+<h2><span class="n">2</span>Publica tu copia y copia su enlace</h2>
 <ol>
-<li>En tu formulario, abre el menú <strong>⋮</strong> (arriba a la derecha) y elige <strong>Obtener enlace prerrellenado</strong>.</li>
-<li>Escribe en cada pregunta esta palabra, en mayúsculas: <code>NOMBRE</code>, <code>GRUPO</code>, <code>PRACTICA</code>, <code>NOTA</code> y <code>CODIGO</code>.</li>
-<li>Pulsa <strong>Obtener enlace</strong> y luego <strong>Copiar enlace</strong>.</li>
+<li>En tu copia, entra en la pestaña <strong>Configuración</strong> y, dentro de <strong>Respuestas</strong>, comprueba que están desactivadas las opciones de recopilar correos, limitar a una respuesta y restringir a los usuarios de tu organización. Así el alumnado podrá enviarlo sin iniciar sesión.</li>
+<li>Pulsa <strong>Publicar</strong>.</li>
+<li>Pulsa <strong>Copiar enlace del encuestado</strong>. Si aparece la casilla <strong>Acortar URL</strong>, déjala desmarcada: el enlace debe empezar por <code>https://docs.google.com/forms/d/e/</code>.</li>
 </ol>
 </section>
 
 <section class="card">
 <h2><span class="n">3</span>Obtén los enlaces para tu alumnado</h2>
-<label class="txt" for="pre">Pega aquí el enlace que has copiado:</label>
-<textarea id="pre" class="link" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&amp;entry.…=NOMBRE&amp;…"></textarea>
+<label class="txt" for="pre">Pega aquí el enlace de tu formulario:</label>
+<textarea id="pre" class="link" placeholder="https://docs.google.com/forms/d/e/…/viewform"></textarea>
 <div class="row"><button id="gen">Crear mis enlaces</button></div>
 <p id="generr" class="err" role="alert"></p>
 <div id="out"></div>
+<details style="margin-top:16px">
+<summary><strong>¿Prefieres crear tu propio formulario?</strong></summary>
+<ol>
+<li>Crea un formulario en blanco en <a href="https://docs.google.com/forms" target="_blank" rel="noopener">Google Forms</a> con cinco preguntas de tipo <strong>Respuesta corta</strong>, en este orden: <strong>Nombre</strong>, <strong>Grupo</strong>, <strong>Práctica</strong>, <strong>Nota</strong> y <strong>Código</strong>. Revisa la configuración y publícalo como en el paso 2.</li>
+<li>Abre el menú <strong>⋮</strong> y elige <strong>Obtener enlace prerrellenado</strong>.</li>
+<li>Escribe en cada pregunta esta palabra, en mayúsculas: <code>NOMBRE</code>, <code>GRUPO</code>, <code>PRACTICA</code>, <code>NOTA</code> y <code>CODIGO</code>.</li>
+<li>Pulsa <strong>Obtener enlace</strong>, luego <strong>Copiar enlace</strong>, y pégalo en la casilla de arriba.</li>
+</ol>
+</details>
 </section>
 
 <section class="card">
@@ -90,22 +96,21 @@ table.v th{background:#eef2fc}
 (function () {
   'use strict';
   /* Enlace «hacer una copia» de la plantilla: https://docs.google.com/forms/d/ID/copy */
-  var PLANTILLA = '';
+  var PLANTILLA = 'https://docs.google.com/forms/d/1PDjqh7AndXeZ3tl4bJGHXU841ttZ2Wn1lKwjcMNHf4E/copy';
   var PRACT = [['explora1.html', 'Unidad 1 · Explora 1'], ['analiza1.html', 'Unidad 1 · Analiza 1'], ['investiga1.html', 'Unidad 1 · Investiga 1']];
   var FIELDS = ['NOMBRE', 'GRUPO', 'PRACTICA', 'NOTA', 'CODIGO'];
+  /* Preguntas de la plantilla (los números entry.N se conservan al copiar el formulario) */
+  var TPL_ID = '1FAIpQLSfxHvVSmH5CHbGSA4fi9jqCpqPUUtLA37J66dmohScavRsvQw';
+  var TPL_E = ['1250046810', '2027099415', '1644129527', '652579133', '1752569830'];
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function plain(s) { return BIO.normName(s).replace(/[^A-Z]/g, ''); }
 
-  $('#tpl').innerHTML = /^https:\/\/docs\.google\.com\/forms\/d\/[\w-]+\/copy/.test(PLANTILLA)
-    ? '<p>Pulsa el botón y Google hará una copia de la plantilla en tu Drive, con las cinco preguntas ya preparadas. Después pulsa <strong>Publicar</strong>.</p><p><a class="btn" href="' + PLANTILLA + '" target="_blank" rel="noopener">Crear mi formulario de notas</a></p>'
-    : '';
-
   $('#gen').onclick = function () {
     var s = $('#pre').value.trim(), err = $('#generr');
     err.textContent = ''; $('#out').innerHTML = '';
-    if (/forms\.gle\//.test(s)) { err.textContent = 'Ese es el enlace corto del formulario. Necesito el enlace prerrellenado del paso 2, que empieza por https://docs.google.com/forms/d/e/…'; return; }
-    if (/\/edit\b/.test(s)) { err.textContent = 'Ese es el enlace para editar el formulario. Copia el enlace prerrellenado del paso 2.'; return; }
+    if (/forms\.gle\//.test(s)) { err.textContent = 'Ese es el enlace acortado. Vuelve a copiar el enlace del encuestado con la casilla «Acortar URL» desmarcada: debe empezar por https://docs.google.com/forms/d/e/…'; return; }
+    if (/\/edit\b/.test(s)) { err.textContent = 'Ese es el enlace para editar el formulario. Pulsa Publicar y copia el enlace del encuestado (paso 2).'; return; }
     var m = s.match(/docs\.google\.com\/forms\/(?:u\/\d+\/)?d\/e\/([\w-]+)\//);
     if (!m) { err.textContent = 'No reconozco el enlace. Debe empezar por https://docs.google.com/forms/d/e/…'; return; }
     var q = s.split('?')[1] || '', map = {};
@@ -113,15 +118,18 @@ table.v th{background:#eef2fc}
       var p = kv.split('='), k = p[0].match(/^entry\.(\d+)$/);
       if (k) { var v; try { v = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); } catch (e) { v = p[1]; } map[plain(v)] = k[1]; }
     });
-    var miss = FIELDS.filter(function (f) { return !map[f]; });
-    if (miss.length) { err.textContent = 'Al enlace le falta: ' + miss.join(', ') + '. Vuelve al paso 2 y escribe esas palabras en las preguntas correspondientes.'; return; }
-    var f = [m[1]].concat(FIELDS.map(function (x) { return map[x]; })).join('.');
+    if (m[1] === TPL_ID) { err.textContent = 'Ese es el enlace de la plantilla, no el de tu copia. Abre tu copia, pulsa Publicar y copia su enlace del encuestado.'; return; }
+    var ids, miss = FIELDS.filter(function (f) { return !map[f]; });
+    if (miss.length === FIELDS.length) ids = TPL_E;  /* copia de la plantilla */
+    else if (miss.length) { err.textContent = 'Al enlace prerrellenado le falta: ' + miss.join(', ') + '. Escribe esas palabras en las preguntas correspondientes y vuelve a copiarlo.'; return; }
+    else ids = FIELDS.map(function (x) { return map[x]; });  /* formulario propio */
+    var f = [m[1]].concat(ids).join('.');
     var base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
     $('#out').innerHTML = '<p class="okmsg">¡Listo! Comparte con tu grupo estos enlaces (en Aules, Classroom, por correo…):</p><div class="links">' +
       PRACT.map(function (p, i) {
         var u = base + p[0] + '?f=' + f;
         return '<div class="lk"><b>' + p[1] + '</b><input type="text" readonly id="l' + i + '" value="' + esc(u) + '"><button class="sec cp" data-i="' + i + '">Copiar</button></div>';
-      }).join('') + '</div><p class="note">Te recomiendo hacer una prueba: abre uno de los enlaces, responde un par de preguntas, pulsa «Enviar nota a mi profesor» y comprueba que la fila llega a tu formulario.</p>';
+      }).join('') + '</div><p class="note">Haz una prueba antes de compartirlos: abre uno de los enlaces, responde un par de preguntas, pulsa «Enviar nota a mi profesor» y comprueba que el formulario se abre con los datos escritos y que la fila llega a tus respuestas.</p>';
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.cp'); if (!b) return;
