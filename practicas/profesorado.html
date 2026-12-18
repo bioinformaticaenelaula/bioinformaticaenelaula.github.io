@@ -42,8 +42,11 @@ table.v th{background:#eef2fc}
 <section class="card">
 <h2><span class="n">1</span>Crea tu formulario</h2>
 <div id="tpl"></div>
-<p>Si prefieres hacerlo tú, crea un formulario nuevo en <a href="https://docs.google.com/forms" target="_blank" rel="noopener">Google Forms</a> con estas cinco preguntas de tipo <strong>Respuesta corta</strong>, en este orden: <strong>Nombre</strong>, <strong>Grupo</strong>, <strong>Práctica</strong>, <strong>Nota</strong> y <strong>Código</strong>.</p>
-<p>En la pestaña <strong>Configuración</strong>, dentro de <strong>Respuestas</strong>, deja desactivadas las opciones de recopilar correos, limitar a una respuesta y restringir a los usuarios de tu organización. Así el alumnado podrá enviarlo sin iniciar sesión. Por último, pulsa <strong>Publicar</strong>.</p>
+<ol>
+<li>Entra en <a href="https://docs.google.com/forms" target="_blank" rel="noopener">Google Forms</a> y crea un <strong>formulario en blanco</strong>. Ponle un título, por ejemplo «Notas de las prácticas de bioinformática».</li>
+<li>Añade cinco preguntas de tipo <strong>Respuesta corta</strong>, en este orden: <strong>Nombre</strong>, <strong>Grupo</strong>, <strong>Práctica</strong>, <strong>Nota</strong> y <strong>Código</strong>.</li>
+</ol>
+<p>Después, en la pestaña <strong>Configuración</strong>, dentro de <strong>Respuestas</strong>, deja desactivadas las opciones de recopilar correos, limitar a una respuesta y restringir a los usuarios de tu organización. Así el alumnado podrá enviarlo sin iniciar sesión. Por último, pulsa <strong>Publicar</strong>.</p>
 </section>
 
 <section class="card">
@@ -87,7 +90,7 @@ table.v th{background:#eef2fc}
 (function () {
   'use strict';
   /* Enlace «hacer una copia» de la plantilla: https://docs.google.com/forms/d/ID/copy */
-  var PLANTILLA = 'https://docs.google.com/forms/d/1PDjqh7AndXeZ3tl4bJGHXU841ttZ2Wn1lKwjcMNHf4E/copy';
+  var PLANTILLA = '';
   var PRACT = [['explora1.html', 'Unidad 1 · Explora 1'], ['analiza1.html', 'Unidad 1 · Analiza 1'], ['investiga1.html', 'Unidad 1 · Investiga 1']];
   var FIELDS = ['NOMBRE', 'GRUPO', 'PRACTICA', 'NOTA', 'CODIGO'];
   function $(s) { return document.querySelector(s); }
@@ -96,7 +99,7 @@ table.v th{background:#eef2fc}
 
   $('#tpl').innerHTML = /^https:\/\/docs\.google\.com\/forms\/d\/[\w-]+\/copy/.test(PLANTILLA)
     ? '<p>Pulsa el botón y Google hará una copia de la plantilla en tu Drive, con las cinco preguntas ya preparadas. Después pulsa <strong>Publicar</strong>.</p><p><a class="btn" href="' + PLANTILLA + '" target="_blank" rel="noopener">Crear mi formulario de notas</a></p>'
-    : '<p class="pending">La plantilla para copiar con un clic estará disponible pronto. Mientras tanto, crea el formulario como se explica a continuación.</p>';
+    : '';
 
   $('#gen').onclick = function () {
     var s = $('#pre').value.trim(), err = $('#generr');
