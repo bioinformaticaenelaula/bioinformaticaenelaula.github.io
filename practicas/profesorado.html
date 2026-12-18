@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibe las notas de las prácticas online · Bioinformática en el aula</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="practica.css">
+<style>
+:root{--pc:#1f4fd6}
+.card{padding:22px 24px}
+.card h2{font-size:26px;color:#1b3fc0;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#1f4fd6;color:#fff;font-size:20px;flex:none}
+ol li,ul li{margin:.35em 0}
+code,kbd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:#eef2fc;padding:1px 6px;border-radius:5px}
+textarea.link{min-height:5.5em;font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.links{display:grid;gap:10px;margin-top:14px}
+.lk{display:grid;grid-template-columns:9em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#f7f9fe}
+.lk b{color:#1b3fc0}.lk input{width:100%;font-size:14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.okmsg{color:var(--ok);font-weight:700}
+table.v{border-collapse:collapse;width:100%;font-size:16px;margin-top:12px;display:block;overflow-x:auto}
+table.v th,table.v td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+table.v th{background:#eef2fc}
+.tick{color:var(--ok);font-weight:700}.cross{color:var(--bad);font-weight:700}
+.pending{background:#fff4e2;border-left:6px solid var(--part);padding:10px 14px;border-radius:8px}
+@media(max-width:640px){.lk{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="../index.html#u1">← Bioinformática en el aula</a>
+<p class="kick">Para el profesorado</p>
+<h1>Recibe las notas de las prácticas online</h1>
+<p>Si quieres, las notas de tu alumnado pueden llegarte a una hoja de cálculo de Google. Te llevará unos cinco minutos y solo hay que hacerlo una vez. Las notas van a <strong>tu</strong> formulario: nadie más las ve y esta web no guarda ningún dato.</p>
+<p class="small">Si no configuras nada, las prácticas funcionan igual: al terminar, cada estudiante obtiene un justificante con su nota y un código de verificación que puede entregarte en PDF o como captura.</p>
+</div></header>
+<main class="wrap">
+
+<section class="card">
+<h2><span class="n">1</span>Crea tu formulario</h2>
+<div id="tpl"></div>
+<p>Si prefieres hacerlo tú, crea un formulario nuevo en <a href="https://docs.google.com/forms" target="_blank" rel="noopener">Google Forms</a> con estas cinco preguntas de tipo <strong>Respuesta corta</strong>, en este orden: <strong>Nombre</strong>, <strong>Grupo</strong>, <strong>Práctica</strong>, <strong>Nota</strong> y <strong>Código</strong>.</p>
+<p>En la pestaña <strong>Configuración</strong>, dentro de <strong>Respuestas</strong>, deja desactivadas las opciones de recopilar correos, limitar a una respuesta y restringir a los usuarios de tu organización. Así el alumnado podrá enviarlo sin iniciar sesión. Por último, pulsa <strong>Publicar</strong>.</p>
+</section>
+
+<section class="card">
+<h2><span class="n">2</span>Copia el enlace prerrellenado</h2>
+<ol>
+<li>En tu formulario, abre el menú <strong>⋮</strong> (arriba a la derecha) y elige <strong>Obtener enlace prerrellenado</strong>.</li>
+<li>Escribe en cada pregunta esta palabra, en mayúsculas: <code>NOMBRE</code>, <code>GRUPO</code>, <code>PRACTICA</code>, <code>NOTA</code> y <code>CODIGO</code>.</li>
+<li>Pulsa <strong>Obtener enlace</strong> y luego <strong>Copiar enlace</strong>.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2><span class="n">3</span>Obtén los enlaces para tu alumnado</h2>
+<label class="txt" for="pre">Pega aquí el enlace que has copiado:</label>
+<textarea id="pre" class="link" placeholder="https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&amp;entry.…=NOMBRE&amp;…"></textarea>
+<div class="row"><button id="gen">Crear mis enlaces</button></div>
+<p id="generr" class="err" role="alert"></p>
+<div id="out"></div>
+</section>
+
+<section class="card">
+<h2><span class="n">4</span>Consulta las notas</h2>
+<p>Las notas aparecen en la pestaña <strong>Respuestas</strong> de tu formulario, una fila por estudiante y práctica. Pulsa <strong>Vincular con Hojas de cálculo</strong> para tenerlas en una hoja de cálculo.</p>
+<p>El alumnado podría cambiar la nota en el formulario antes de enviarlo, pero entonces el código no coincidiría. Para comprobarlo, selecciona las filas en la hoja de cálculo (desde la columna de la fecha hasta la del código), cópialas y pégalas aquí:</p>
+<textarea id="rows" class="link" placeholder="18/12/2026 10:05:00	Ana Pérez García	4.º ESO B	Unidad 1 · EXPLORA 1	7,50	ABCDE-FGHJK"></textarea>
+<div class="row"><button id="chkrows">Comprobar las filas</button></div>
+<div id="rowsout"></div>
+<h3 style="margin-top:22px;font-family:Archivo,sans-serif">Comprobar un justificante suelto</h3>
+<div class="who">
+<label>Nombre y apellidos (tal como aparecen en el justificante)<input type="text" id="vn"></label>
+<label>Código<input type="text" id="vc" placeholder="ABCDE-FGHJK"></label>
+</div>
+<div class="row"><button id="ver">Comprobar</button></div>
+<p id="vout" role="status"></p>
+</section>
+
+</main>
+<footer><div class="wrap">Bioinformática en el aula · José Luis Sánchez Sánchez · CC BY-NC-SA 4.0</div></footer>
+<script src="codigo.js"></script>
+<script>
+(function () {
+  'use strict';
+  /* Enlace «hacer una copia» de la plantilla: https://docs.google.com/forms/d/ID/copy */
+  var PLANTILLA = '';
+  var PRACT = [['explora1.html', 'Unidad 1 · Explora 1'], ['analiza1.html', 'Unidad 1 · Analiza 1'], ['investiga1.html', 'Unidad 1 · Investiga 1']];
+  var FIELDS = ['NOMBRE', 'GRUPO', 'PRACTICA', 'NOTA', 'CODIGO'];
+  function $(s) { return document.querySelector(s); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function plain(s) { return BIO.normName(s).replace(/[^A-Z]/g, ''); }
+
+  $('#tpl').innerHTML = /^https:\/\/docs\.google\.com\/forms\/d\/[\w-]+\/copy/.test(PLANTILLA)
+    ? '<p>Pulsa el botón y Google hará una copia de la plantilla en tu Drive, con las cinco preguntas ya preparadas. Después pulsa <strong>Publicar</strong>.</p><p><a class="btn" href="' + PLANTILLA + '" target="_blank" rel="noopener">Crear mi formulario de notas</a></p>'
+    : '<p class="pending">La plantilla para copiar con un clic estará disponible pronto. Mientras tanto, crea el formulario como se explica a continuación.</p>';
+
+  $('#gen').onclick = function () {
+    var s = $('#pre').value.trim(), err = $('#generr');
+    err.textContent = ''; $('#out').innerHTML = '';
+    if (/forms\.gle\//.test(s)) { err.textContent = 'Ese es el enlace corto del formulario. Necesito el enlace prerrellenado del paso 2, que empieza por https://docs.google.com/forms/d/e/…'; return; }
+    if (/\/edit\b/.test(s)) { err.textContent = 'Ese es el enlace para editar el formulario. Copia el enlace prerrellenado del paso 2.'; return; }
+    var m = s.match(/docs\.google\.com\/forms\/(?:u\/\d+\/)?d\/e\/([\w-]+)\//);
+    if (!m) { err.textContent = 'No reconozco el enlace. Debe empezar por https://docs.google.com/forms/d/e/…'; return; }
+    var q = s.split('?')[1] || '', map = {};
+    q.split('&').forEach(function (kv) {
+      var p = kv.split('='), k = p[0].match(/^entry\.(\d+)$/);
+      if (k) { var v; try { v = decodeURIComponent((p[1] || '').replace(/\+/g, ' ')); } catch (e) { v = p[1]; } map[plain(v)] = k[1]; }
+    });
+    var miss = FIELDS.filter(function (f) { return !map[f]; });
+    if (miss.length) { err.textContent = 'Al enlace le falta: ' + miss.join(', ') + '. Vuelve al paso 2 y escribe esas palabras en las preguntas correspondientes.'; return; }
+    var f = [m[1]].concat(FIELDS.map(function (x) { return map[x]; })).join('.');
+    var base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
+    $('#out').innerHTML = '<p class="okmsg">¡Listo! Comparte con tu grupo estos enlaces (en Aules, Classroom, por correo…):</p><div class="links">' +
+      PRACT.map(function (p, i) {
+        var u = base + p[0] + '?f=' + f;
+        return '<div class="lk"><b>' + p[1] + '</b><input type="text" readonly id="l' + i + '" value="' + esc(u) + '"><button class="sec cp" data-i="' + i + '">Copiar</button></div>';
+      }).join('') + '</div><p class="note">Te recomiendo hacer una prueba: abre uno de los enlaces, responde un par de preguntas, pulsa «Enviar nota a mi profesor» y comprueba que la fila llega a tu formulario.</p>';
+  };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.cp'); if (!b) return;
+    var inp = $('#l' + b.dataset.i); inp.select();
+    (navigator.clipboard ? navigator.clipboard.writeText(inp.value) : Promise.reject()).then(function () { b.textContent = 'Copiado'; }, function () { document.execCommand('copy'); b.textContent = 'Copiado'; });
+    setTimeout(function () { b.textContent = 'Copiar'; }, 1800);
+  });
+
+  function check(name, code) { return BIO.readCode(code, name); }
+  $('#ver').onclick = function () {
+    var r = check($('#vn').value, $('#vc').value), o = $('#vout');
+    o.innerHTML = r.ok ? '<span class="tick">✔ Código válido.</span> ' + esc(r.practica) + ', nota <strong>' + r.nota.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + '</strong>, ' + r.fecha + '.'
+      : '<span class="cross">✘ El código no corresponde a ese nombre.</span> Revisa que el nombre esté escrito igual que en el justificante (no importan las mayúsculas ni las tildes).';
+  };
+  $('#chkrows').onclick = function () {
+    var lines = $('#rows').value.split(/\r?\n/).filter(function (l) { return l.trim(); }), out = [];
+    lines.forEach(function (l) {
+      var c = l.split('\t').map(function (x) { return x.trim(); });
+      var ci = c.findIndex(function (x) { return /^[0-9A-Za-z]{5}-?[0-9A-Za-z]{5}$/.test(x) && /\d/.test(x); });
+      if (ci < 4) { out.push('<tr><td colspan="6">' + esc(l.slice(0, 80)) + '</td><td class="cross">No encuentro el código en esta fila</td></tr>'); return; }
+      var name = c[ci - 4], grupo = c[ci - 3], pr = c[ci - 2], nota = c[ci - 1], code = c[ci];
+      var r = check(name, code), msg;
+      var n = parseFloat(nota.replace(',', '.'));
+      if (!r.ok) msg = '<span class="cross">✘ Código no válido para ese nombre</span>';
+      else if (Math.abs(n - r.nota) > 0.005) msg = '<span class="cross">✘ La nota del código es ' + r.nota.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + '</span>';
+      else if (BIO.normName(pr) !== BIO.normName(r.practica)) msg = '<span class="cross">✘ El código es de ' + esc(r.practica) + '</span>';
+      else msg = '<span class="tick">✔ Correcto</span> (' + r.fecha + ')';
+      out.push('<tr><td>' + esc(name) + '</td><td>' + esc(grupo) + '</td><td>' + esc(pr) + '</td><td>' + esc(nota) + '</td><td>' + esc(code) + '</td><td colspan="2">' + msg + '</td></tr>');
+    });
+    $('#rowsout').innerHTML = lines.length ? '<table class="v"><tr><th>Nombre</th><th>Grupo</th><th>Práctica</th><th>Nota</th><th>Código</th><th colspan="2">Comprobación</th></tr>' + out.join('') + '</table>' : '';
+  };
+})();
+</script>
+</body>
+</html>

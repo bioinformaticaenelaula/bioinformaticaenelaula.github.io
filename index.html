@@ -136,6 +136,7 @@ td .tt small{color:var(--mute);font-size:18.5px}
 a.d{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:40px;padding:0 10px;border-radius:10px;text-decoration:none;font-size:19px;font-weight:700;color:#fff;background:var(--dc);margin:2px}
 a.d svg.i{width:16px;height:16px}
 a.d:hover{filter:brightness(1.1)}
+a.d.o{background:transparent;color:var(--dc);box-shadow:inset 0 0 0 2px var(--dc)}
 .na{color:var(--mute)}
 .unit .extra{grid-column:1/-1;margin-top:0}
 .mats{display:grid;align-content:start}
@@ -449,6 +450,10 @@ const VID=k=>dd('Vídeo','--k3','play',lk(k,'v')),DIA=k=>dd('pptx','--k4','slide
 const PRA=k=>dd('Explora','--k1','search',lk(k,'e'))+dd('Analiza','--k2','chart',lk(k,'a'))+dd('Investiga','--k0','flask',lk(k,'i'));
 const MAT={u0:mat('Vídeo',VID('u0'))+mat('Práctica',dd('Cuestionario','--k1','edit',lk('u0','q')))};
 for(const k of ['u1','u2','u3','u4'])MAT[k]=mat('Vídeo',VID(k))+mat('Diapositivas',DIA(k))+mat('Prácticas',PRA(k));
+/* Unidad 1 (prueba): cada práctica, online o en PDF */
+const ON=(p,c,f)=>`<a class="d" href="practicas/${p}.html" style="--dc:var(${c})">${ic('edit')}Practicar online</a>`+dd('Descargar PDF',c,'down',lk('u1',f)).replace('class="d"','class="d o"');
+MAT.u1=mat('Vídeo',VID('u1'))+mat('Diapositivas',DIA('u1'))+mat('Explora',ON('explora1','--k1','e'))+mat('Analiza',ON('analiza1','--k2','a'))+mat('Investiga',ON('investiga1','--k0','i'))
+ +mat('Docentes',`<a class="d o" href="practicas/profesorado.html" style="--dc:var(--k0)">${ic('mail')}Recibir las notas del alumnado</a>`);
 MAT.u4+=mat('Secuencias FASTA',[['Problema 1','1W1mmYlFSeQaadpOuNyMSzH0zIeZ7U9Ii'],['Receptor de glucocorticoides','1CIUbHe8_JviRldRwYbAFSZ1R3ZLzBmcj'],['Insulina','1AJwJQI61DWh2Ea6nyq5gi18e_juYScPx'],['Frutales (cloroplasto)','1vwIIgM2SN6_DBpDwI4f1Zli_TnuY2eR9'],['ACTB','1vCK4XYQJOf9iyVouXnewu3_1oSgoVHFR'],['MC1R','19k2vDJpT0j17FNh6vy8YtztOMsrfT6Ob']].map(x=>dd(x[0],'--k4','dna',FU(x[1]))).join(''));
 const EXB={
  u2:mat('Diapositivas',DIA('u2a'))+mat('Prácticas',PRA('u2a')),
