@@ -127,14 +127,11 @@
       '<dt>Fecha</dt><dd>' + fecha + '</dd><dt>Código</dt><dd class="code">' + code + '</dd></dl>' +
       '<p class="note">El código de verificación depende del nombre, la práctica, la nota y la fecha. Tu profesor o profesora puede comprobarlo en la web.</p></div>' +
       '<div class="row noprint">' +
-      (F ? '<button class="send" id="send">Enviar nota a mi profesor</button>' : '') +
+      (F ? '<a class="btn send" id="send" target="_blank" rel="noopener" href="' + esc(BIO.formURL(F, [nombre, grupo, practica, nota, code])) + '">Enviar nota a mi profesor</a>' : '') +
       '<button class="sec" id="print">Guardar en PDF o imprimir</button></div>' +
       '<p class="note noprint">' + (F
         ? 'Al pulsar <strong>Enviar nota a mi profesor</strong> se abre un formulario con tus datos ya escritos: revisa que están bien y pulsa <strong>Enviar</strong> al final del formulario.'
         : 'Si tu profesor o profesora te pide la nota, guarda este justificante en PDF o haz una captura de pantalla y entrégasela.') + '</p>';
-    if (F) $('#send').onclick = function () {
-      window.open(BIO.formURL(F, [nombre, grupo, practica, nota, code]), '_blank', 'noopener');
-    };
     $('#print').onclick = function () { window.print(); };
     j.scrollIntoView({ block: 'start' });
   }
@@ -170,7 +167,7 @@
       st.nombre = nombre; st.grupo = grupo; save(); showJust();
     }
     if (b && b.id === 'reset') {
-      if (!confirm('Se borrarán todas tus respuestas de esta práctica. ¿Quieres empezar de nuevo?')) return;
+      if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Se borrarán tus respuestas. Pulsa otra vez para confirmar'; setTimeout(function () { delete b.dataset.sure; b.textContent = 'Empezar de nuevo'; }, 5000); return; }
       st = { seed: Math.floor(Math.random() * 233280), q: {}, nombre: st.nombre, grupo: st.grupo }; save(); location.reload();
     }
     if (e.target.matches && e.target.matches('.body img')) { $('#zoom img').src = e.target.src; $('#zoom').classList.add('on'); }
