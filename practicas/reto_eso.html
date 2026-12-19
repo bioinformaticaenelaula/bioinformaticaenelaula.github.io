@@ -24,6 +24,16 @@
 <div class="score" id="score"></div>
 </div></nav>
 <main class="wrap">
+<section id="start" class="card" hidden>
+<h2>Antes de empezar</h2>
+<p>Escribe tu nombre y tu grupo. Al pulsar <strong>Empezar</strong>, tu profesor o profesora recibirá un aviso de que has empezado esta práctica y, al terminar, recibirá tu nota.</p>
+<div class="who">
+<label>Nombre y apellidos<input type="text" id="snombre" autocomplete="name" maxlength="80"></label>
+<label>Grupo<input type="text" id="sgrupo" maxlength="30" placeholder="Por ejemplo, 4.º ESO B"></label>
+</div>
+<div class="row"><button id="begin">Empezar</button></div>
+<p id="starterr" class="err" role="alert"></p>
+</section>
 <div id="qs"></div>
 <section id="fin" class="card">
 <h2>Guarda y entrega tus respuestas</h2>
