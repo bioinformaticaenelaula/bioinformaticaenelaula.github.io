@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto final (ESO) · Reto final · Bioinformática en el aula</title>
+<meta name="claude:search" content="Práctica online autocorregible de Bioinformática en el aula, en una sola página: preguntas numéricas, de respuesta corta, de opción múltiple y abiertas, con pistas, otro intento y retroalimentación, como un cuestionario de Moodle. Al terminar muestra la nota sobre 10 y un justificante con código de verificación, y puede enviar la nota al formulario del docente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="practica.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="../index.html#reto">← Bioinformática en el aula</a>
+<p class="kick">Reto final · Práctica online</p>
+<h1 id="h1">Reto final (ESO)</h1>
+<p class="sub">Investiga un gen de tu elección</p>
+<p>Escribe tus respuestas en cada paso. Se guardan en este navegador. Al terminar, guárdalas en PDF o cópialas y entrégaselas a tu profesor o profesora, que las valorará.</p>
+<p class="small">Tu progreso se guarda en este navegador: puedes cerrar la página y seguir más tarde en el mismo dispositivo.</p>
+</div></header>
+<nav class="bar" aria-label="Preguntas"><div class="wrap">
+<div class="dots" id="dots"></div>
+<div class="score" id="score"></div>
+</div></nav>
+<main class="wrap">
+<div id="qs"></div>
+<section id="fin" class="card">
+<h2>Guarda y entrega tus respuestas</h2>
+<p id="finstate"></p>
+<div class="who">
+<label>Nombre y apellidos<input type="text" id="nombre" autocomplete="name" maxlength="80"></label>
+<label>Grupo<input type="text" id="grupo" maxlength="30" placeholder="Por ejemplo, 4.º ESO B"></label>
+</div>
+<div class="row"><button id="finish">Ver mis respuestas para entregar</button><button class="sec" id="reset">Empezar de nuevo</button></div>
+<p id="finerr" class="err" role="alert"></p>
+<div id="just" hidden></div>
+</section>
+</main>
+<footer><div class="wrap">Bioinformática en el aula · José Luis Sánchez Sánchez · CC BY-NC-SA 4.0</div></footer>
+<div id="zoom" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
+<script id="data" type="application/json">{"page": {"id": "reto_eso", "num": 18, "title": "Reto final (ESO)", "unit": "Reto final", "sub": "Investiga un gen de tu elección", "total": 0, "mode": "deferred", "col": "#5b6b8c", "practica": "Reto final · RETO FINAL (ESO)", "graded": false}, "q": [{"type": "essay", "mark": 2.0, "text": "<h4>Paso 1. Tu pregunta<\/h4><p>Escoge uno de estos genes con su pregunta. Si tienes otra idea, puedes proponer un gen distinto, pero antes tiene que darle el visto bueno tu profesor o profesora.<\/p><table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse\"><tr><th>Gen<\/th><th>Pregunta de partida<\/th><\/tr><tr><td>TAS1R2<\/td><td>¿Por qué a los gatos no les atrae el sabor dulce?<\/td><\/tr><tr><td>LCT (lactasa)<\/td><td>¿Por qué muchas personas adultas no digieren bien la leche?<\/td><\/tr><tr><td>OPN1LW (opsina roja)<\/td><td>¿Por qué hay más chicos que chicas con daltonismo?<\/td><\/tr><tr><td>MSTN (miostatina)<\/td><td>¿Por qué algunas razas de vacas tienen el doble de músculo?<\/td><\/tr><tr><td>GULO<\/td><td>¿Por qué nosotros necesitamos tomar vitamina C y los perros no?<\/td><\/tr><tr><td>HBB (hemoglobina)<\/td><td>¿Cómo puede una enfermedad de la sangre proteger contra la malaria?<\/td><\/tr><tr><td>MC1R<\/td><td>¿Por qué algunas personas y algunos animales son pelirrojos?<\/td><\/tr><\/table><p><strong>Consejo.<\/strong> Si en algún paso una especie no aparece o la proteína no existe, ¡no lo borres! Anótalo: muchas veces es la pista más importante para responder a tu pregunta.<\/p><p><strong>1) Escribe los nombres de la pareja, el gen que has elegido y tu pregunta.<\/strong><\/p>", "tries": 0, "pen": 0.0, "tmpl": "Pareja: \nGen: \nPregunta:", "attach": false, "x": "zVSlIjC/TaCYv+vbv4+ZMWtb5IxtP4hqzP1ByQ=="}, {"type": "essay", "mark": 2.0, "text": "<p><strong>2) Antes de buscar nada, ¿qué crees que vas a encontrar? Escribe tu hipótesis.<\/strong> Empieza así: «Creo que… porque…».<\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": false, "x": "VPaqt2QZKnFD4IuNXAqD73sqMHOvDFvAvD1Q2g=="}, {"type": "essay", "mark": 1.0, "text": "<h4>Paso 2. El carné de identidad del gen<\/h4><p>Entra en el portal del NCBI, elige la base de datos <strong>Gene<\/strong>, busca el símbolo del gen y filtra por <em>Homo sapiens<\/em>. Si tu gen es GULO, busca el del ratón (<em>Mus musculus<\/em>): enseguida verás por qué.<\/p><p><strong>3) Completa el carné de identidad del gen.<\/strong><\/p>", "tries": 0, "pen": 0.0, "tmpl": "Nombre completo: \nCromosoma y localización: \nNúmero de exones: \nProteína que codifica:", "attach": false, "x": "h6BTddKedqZcflxc55bTITNngFp2rIVYamMOnA=="}, {"type": "essay", "mark": 1.0, "text": "<p><strong>4) Lee el apartado <em>Summary<\/em> de la ficha. ¿Qué hace la proteína en el organismo? Explícalo con tus palabras.<\/strong><\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": false, "x": "nQBcWEkKLqwL2jn13/0Sn7pWLunstN1m8pp7Rw=="}, {"type": "essay", "mark": 1.0, "text": "<h4>Paso 3. La proteína en otras especies<\/h4><p>Desde la ficha del gen, ve a la proteína de referencia (código que empieza por NP_), ábrela en formato FASTA y copia la secuencia. Pégala en BLAST, opción <strong>Protein BLAST (BLASTP)<\/strong>, y lanza la búsqueda.<\/p><p><strong>5) Elige cuatro especies de los resultados que te parezcan interesantes para tu pregunta y anota sus datos.<\/strong> Si la especie que te interesa no aparece, escribe su nombre y «no aparece».<\/p><p><em>Si tu profesor o profesora te ha dicho que te saltes este paso (porque esa unidad no se ha dado), escribe «Paso saltado».<\/em><\/p>", "tries": 0, "pen": 0.0, "tmpl": "Especie% de identidad (Per. ident)E-value", "attach": false, "x": "SfdNXExCUuue6uOCc/zMMNZRNK2aMQ6ErhKYgQ=="}, {"type": "essay", "mark": 1.0, "text": "<p><strong>6) ¿Qué especie tiene la proteína más parecida a la del ser humano? ¿Te sorprende algún resultado?<\/strong><\/p><p><em>Si tu profesor o profesora te ha dicho que te saltes este paso (porque esa unidad no se ha dado), escribe «Paso saltado».<\/em><\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": false, "x": "1LlwVDLgQCVzEzqayOqjqzGBurMNrumMtS2Fcg=="}, {"type": "essay", "mark": 1.0, "text": "<h4>Paso 4. Elige una de estas dos opciones<\/h4><p><strong>Opción A. Un árbol filogenético.<\/strong> En los resultados de BLAST, marca cuatro o cinco especies, descarga sus secuencias en formato FASTA y pégalas en la herramienta PRRN de GenomeNet. Después, construye el árbol con la opción <em>Rooted phylogenetic tree (UPGMA)<\/em>, como en la Unidad 4.<\/p><p><strong>Opción B. La proteína en 3D.<\/strong> Busca la proteína humana en AlphaFold DB. Fíjate en los colores: el azul indica que la predicción es muy fiable y el naranja, que lo es poco.<\/p><p><strong>7) ¿Qué opción has elegido? Describe lo que has observado y qué tiene que ver con tu pregunta.<\/strong> Si puedes, adjunta una captura de pantalla (también te servirá para el póster).<\/p><p><em>Si tu profesor o profesora te ha dicho que te saltes este paso (porque esa unidad no se ha dado), escribe «Paso saltado».<\/em><\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": true, "x": "so3EOzarcXfKLaz/YIFriKRllgLOMAKhA5nJaQ=="}, {"type": "essay", "mark": 2.0, "text": "<h4>Paso 5. Tu respuesta<\/h4><p><strong>8) Responde ahora a tu pregunta usando los datos que has encontrado.<\/strong><\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": false, "x": "nTC+plddSzMzDMuLE6lDBOqZmeZalLOPftMMZQ=="}, {"type": "essay", "mark": 1.0, "text": "<p><strong>9) ¿Se cumplía tu hipótesis del paso 1? ¿Qué no has podido averiguar?<\/strong><\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": false, "x": "wPBG+EmpV22VYyCB/EnSFWfDy5Ucwl0BeNvEmQ=="}, {"type": "essay", "mark": 4.0, "text": "<h4>Paso 6. Tu póster<\/h4><p>Prepara un póster o una infografía de una sola página (en papel, Canva, Genially, Presentaciones de Google…) y <strong>adjúntalo aquí en PDF o imagen<\/strong> (si es en papel, una foto). Antes de entregarlo, comprueba que tiene todo esto:<\/p><ul><li>Un título con tu pregunta.<\/li><li>Tu hipótesis.<\/li><li>Tres datos importantes que hayas encontrado, con alguna captura de pantalla.<\/li><li>La respuesta a la pregunta.<\/li><li>Las bases de datos y herramientas que has usado.<\/li><li>Los nombres de la pareja.<\/li><\/ul><p>Tu profesor o profesora valorará el reto con una rúbrica de cuatro criterios: la pregunta y la hipótesis, los datos obtenidos, la respuesta y la presentación.<\/p><p><strong>10) Adjunta el póster.<\/strong> Si quieres, añade un comentario.<\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": true, "x": "PiFMis/Fn6X1DtOmJMxxb5pSBiK1OgIHIBJPDg=="}]}</script>
+<script src="codigo.js"></script>
+<script src="practica.js"></script>
+</body>
+</html>

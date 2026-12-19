@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ética: el test de Laura · Unidad 3 · Bioinformática en el aula</title>
+<meta name="claude:search" content="Práctica online autocorregible de Bioinformática en el aula, en una sola página: preguntas numéricas, de respuesta corta, de opción múltiple y abiertas, con pistas, otro intento y retroalimentación, como un cuestionario de Moodle. Al terminar muestra la nota sobre 10 y un justificante con código de verificación, y puede enviar la nota al formulario del docente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="practica.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="back" href="../index.html#u3">← Bioinformática en el aula</a>
+<p class="kick">Unidad 3 · Práctica online</p>
+<h1 id="h1">Ética: el test de Laura</h1>
+<p class="sub">Mutaciones y enfermedades</p>
+<p>Escribe tus respuestas en cada paso. Se guardan en este navegador. Al terminar, guárdalas en PDF o cópialas y entrégaselas a tu profesor o profesora, que las valorará.</p>
+<p class="small">Tu progreso se guarda en este navegador: puedes cerrar la página y seguir más tarde en el mismo dispositivo.</p>
+</div></header>
+<nav class="bar" aria-label="Preguntas"><div class="wrap">
+<div class="dots" id="dots"></div>
+<div class="score" id="score"></div>
+</div></nav>
+<main class="wrap">
+<div id="qs"></div>
+<section id="fin" class="card">
+<h2>Guarda y entrega tus respuestas</h2>
+<p id="finstate"></p>
+<div class="who">
+<label>Nombre y apellidos<input type="text" id="nombre" autocomplete="name" maxlength="80"></label>
+<label>Grupo<input type="text" id="grupo" maxlength="30" placeholder="Por ejemplo, 4.º ESO B"></label>
+</div>
+<div class="row"><button id="finish">Ver mis respuestas para entregar</button><button class="sec" id="reset">Empezar de nuevo</button></div>
+<p id="finerr" class="err" role="alert"></p>
+<div id="just" hidden></div>
+</section>
+</main>
+<footer><div class="wrap">Bioinformática en el aula · José Luis Sánchez Sánchez · CC BY-NC-SA 4.0</div></footer>
+<div id="zoom" role="dialog" aria-label="Imagen ampliada"><img alt=""></div>
+<script id="data" type="application/json">{"page": {"id": "etica3", "num": 14, "title": "Ética: el test de Laura", "unit": "Unidad 3", "sub": "Mutaciones y enfermedades", "total": 0, "mode": "interactive", "col": "#c62828", "practica": "Unidad 3 · ÉTICA 3", "graded": false}, "q": [{"type": "essay", "mark": 0.0, "text": "<p>Imagina que eres la asesora genética y Laura te escribe: «¿Me tengo que preocupar? ¿Se lo cuento a mi hermana?». Escríbele una respuesta en la que expliques qué significa «significado incierto», uses al menos <strong>dos datos que hayas encontrado en ClinVar<\/strong> y le des un consejo razonado sobre qué hacer a continuación y sobre su familia.<\/p><p><em>Pregunta abierta · No puntúa. Escribe un texto de 8 a 10 líneas.<\/em><\/p>", "tries": 0, "pen": 0.0, "tmpl": "", "attach": false, "x": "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"}]}</script>
+<script src="codigo.js"></script>
+<script src="practica.js"></script>
+</body>
+</html>
