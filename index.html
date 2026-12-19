@@ -292,6 +292,7 @@ footer b{color:var(--on)}
   <div class="band" id="unidades" style="padding-top:0"><div class="wrap">
     <h2>Unidades y materiales</h2>
     <p class="lead" style="margin-top:4px">Qué se trabaja en cada unidad y todo lo que necesitas para llevarla al aula.</p>
+    <div class="note" style="margin-top:12px"><svg class="i"><use href="#i-edit"/></svg><span>Todas las prácticas se pueden hacer <b>online</b>, con corrección al momento y un justificante con la nota, o descargar en <b>PDF</b> para hacerlas en papel. ¿Eres docente? <a href="practicas/profesorado.html">Recibe las notas de tu alumnado</a> en tu propio formulario de Google.</span></div>
     <div id="unitList"></div>
   </div></div>
 
@@ -428,7 +429,7 @@ const units=[
  {id:'u0',n:'Introducción',col:C.p,ico:'compass',t:'¿Qué es la bioinformática?',tool:['Vídeo','yourgenome'],d:'Vídeo, infografía y actividades en grupo con secuencias reales para situar al alumnado antes de abrir ninguna base de datos.',files:[['ELPX','Paquete eXeLearning de la introducción',''],['PDF','Actividades de introducción (cuestionario)','papel'],['PDF','Capítulo de la guía','']],noPrac:true},
  {id:'u1',n:'Unidad 1',col:C.a,ico:'dna',t:'Genoma, cromosomas y genes',tool:['Genome Data Viewer','NCBI'],d:'Recorrer el genoma humano: cromosomas, posición y tamaño de los genes, exones e intrones.'},
  {id:'u2',n:'Unidad 2',col:C.c,ico:'scroll',t:'Expresión génica',tool:['NCBI Gene','Protein'],d:'Del gen a la proteína con el ejemplo de la lipasa pancreática: transcritos, secuencia codificante y traducción.',extra:['flask','Ampliación para 2.º de Bachillerato: el gen F8 y la coagulación','La misma lógica aplicada al factor VIII y la hemofilia A, con guía y diapositivas propias.']},
- {id:'u3',n:'Unidad 3',col:C.t,ico:'steth',t:'Mutaciones y enfermedades',tool:['ClinVar','dbSNP'],d:'Buscar variantes y su significado clínico con casos de osteogénesis imperfecta y porfiria.',extra:['scale','Ética: «El test de Laura»','Una variante de significado incierto en BRCA2 y un debate con tarjetas de rol. Se hace en clase, en papel o en Moodle.'],ef:[['PDF','Ficha del alumnado: El test de Laura',''],['PDF','Tarjetas de rol','imprimir']]},
+ {id:'u3',n:'Unidad 3',col:C.t,ico:'steth',t:'Mutaciones y enfermedades',tool:['ClinVar','dbSNP'],d:'Buscar variantes y su significado clínico con casos de osteogénesis imperfecta y porfiria.',extra:['scale','Ética: «El test de Laura»','Una variante de significado incierto en BRCA2 y un debate con tarjetas de rol. Se hace en clase, en papel, online o en Moodle.'],ef:[['PDF','Ficha del alumnado: El test de Laura',''],['PDF','Tarjetas de rol','imprimir']]},
  {id:'u4',n:'Unidad 4',col:C.g,ico:'tree',t:'Comparación de secuencias y filogenia',tool:['EMBOSS Needle','BLASTP'],d:'Alinear secuencias, interpretar identidad y E-value, y reconstruir parentescos entre especies.',extra:['tree','Árbol UPGMA a mano','Construir un árbol a partir de una matriz de distancias con lápiz y papel: se empieza en clase y se termina en casa.'],ef:[['PDF','Ficha del árbol a mano',''],['FASTA','Secuencias de la unidad','6 archivos']]},
  {id:'reto',n:'Reto final',short:'Reto'}
 ];
@@ -449,21 +450,22 @@ const lk=(k,f)=>L[k][f]?FU(L[k][f]):'';
 const VID=k=>dd('Vídeo','--k3','play',lk(k,'v')),DIA=k=>dd('pptx','--k4','slides',lk(k,'pp'))+dd('odp','--k4','slides',lk(k,'od'));
 const PRA=k=>dd('Explora','--k1','search',lk(k,'e'))+dd('Analiza','--k2','chart',lk(k,'a'))+dd('Investiga','--k0','flask',lk(k,'i'));
 const MAT={u0:mat('Vídeo',VID('u0'))+mat('Práctica',dd('Cuestionario','--k1','edit',lk('u0','q')))};
-for(const k of ['u1','u2','u3','u4'])MAT[k]=mat('Vídeo',VID(k))+mat('Diapositivas',DIA(k))+mat('Prácticas',PRA(k));
-/* Unidad 1 (prueba): cada práctica, online o en PDF */
-const ON=(p,c,f)=>`<a class="d" href="practicas/${p}.html" style="--dc:var(${c})">${ic('edit')}Practicar online</a>`+dd('Descargar PDF',c,'down',lk('u1',f)).replace('class="d"','class="d o"');
-MAT.u1=mat('Vídeo',VID('u1'))+mat('Diapositivas',DIA('u1'))+mat('Explora',ON('explora1','--k1','e'))+mat('Analiza',ON('analiza1','--k2','a'))+mat('Investiga',ON('investiga1','--k0','i'))
- +mat('Docentes',`<a class="d o" href="practicas/profesorado.html" style="--dc:var(--k0)">${ic('mail')}Recibir las notas del alumnado</a>`);
+/* Prácticas: cada una, online o en PDF */
+const ON=(p,c,k,f,pdf)=>`<a class="d" href="practicas/${p}.html" style="--dc:var(${c})">${ic('edit')}Práctica online</a>`+dd(pdf||'Descargar PDF',c,'down',lk(k,f)).replace('class="d"','class="d o"');
+const SUF={u1:'1',u2:'2',u2a:'2a',u3:'3',u4:'4'};
+const PRO=k=>mat('Explora',ON('explora'+SUF[k],'--k1',k,'e'))+mat('Analiza',ON('analiza'+SUF[k],'--k2',k,'a'))+mat('Investiga',ON('investiga'+SUF[k],'--k0',k,'i'));
+for(const k of ['u1','u2','u3','u4'])MAT[k]=mat('Vídeo',VID(k))+mat('Diapositivas',DIA(k))+PRO(k);
+MAT.u0=mat('Vídeo',VID('u0'))+mat('Actividades',ON('intro','--k1','u0','q'));
 MAT.u4+=mat('Secuencias FASTA',[['Problema 1','1W1mmYlFSeQaadpOuNyMSzH0zIeZ7U9Ii'],['Receptor de glucocorticoides','1CIUbHe8_JviRldRwYbAFSZ1R3ZLzBmcj'],['Insulina','1AJwJQI61DWh2Ea6nyq5gi18e_juYScPx'],['Frutales (cloroplasto)','1vwIIgM2SN6_DBpDwI4f1Zli_TnuY2eR9'],['ACTB','1vCK4XYQJOf9iyVouXnewu3_1oSgoVHFR'],['MC1R','19k2vDJpT0j17FNh6vy8YtztOMsrfT6Ob']].map(x=>dd(x[0],'--k4','dna',FU(x[1]))).join(''));
 const EXB={
- u2:mat('Diapositivas',DIA('u2a'))+mat('Prácticas',PRA('u2a')),
- u3:mat('Actividad',dd('Ficha','--k0','file',lk('u3','et'))+dd('Tarjetas de rol','--k0','user',lk('u3','tr'))),
+ u2:mat('Diapositivas',DIA('u2a'))+PRO('u2a'),
+ u3:mat('Actividad',ON('etica3','--k3','u3','et','Ficha (PDF)')+dd('Tarjetas de rol','--k3','user',lk('u3','tr')).replace('class="d"','class="d o"')),
  u4:mat('Actividad',dd('Ficha del árbol','--k4','tree',lk('u4','ar')))};
-const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:'#5b6b8c',ico:'trophy',tool:['14 genes','ESO y Bachillerato'],d:'Un miniproyecto de cierre, opcional: cada grupo escoge un gen y lo investiga con las herramientas de las unidades que ha trabajado. Se hace con la ficha en papel o en su cuestionario de Moodle, y sirve para subir nota.'};
+const reto={id:'reto',n:'Actividad final',t:'Reto final de elección libre',col:'#5b6b8c',ico:'trophy',tool:['14 genes','ESO y Bachillerato'],d:'Un miniproyecto de cierre, opcional: cada grupo escoge un gen y lo investiga con las herramientas de las unidades que ha trabajado. Se hace con la ficha en papel, online o en su cuestionario de Moodle, y sirve para subir nota.'};
 document.getElementById('unitList').innerHTML=[...units.slice(0,5),reto].map(u=>`<article class="unit" id="${u.id}" style="--uc:${u.col}">
    <div><div class="uh"><span class="tile">${ic(u.ico)}</span><div><span class="num">${u.n}</span><h3>${u.t}</h3></div></div>
    <p>${u.d}</p></div>
-   <div class="mats">${u.id==='reto'?mat('Fichas',dd('ESO','--k2','file',lk('reto','eso'))+dd('Bachillerato','--k2','file',lk('reto','ba')))+mat('Profesorado',`<a class="d" href="#proyecto" style="--dc:var(--k0)">${ic('lock')}Claves y rúbrica: en la guía del profesorado</a>`):MAT[u.id]}</div>
+   <div class="mats">${u.id==='reto'?mat('ESO',ON('reto_eso','--k2','reto','eso'))+mat('Bachillerato',ON('reto_bach','--k2','reto','ba'))+mat('Profesorado',`<a class="d" href="#proyecto" style="--dc:var(--k0)">${ic('lock')}Claves y rúbrica: en la guía del profesorado</a>`):MAT[u.id]}</div>
    ${u.extra?`<div class="extra"><span class="fi">${ic(u.extra[0])}</span><div style="flex:1"><h4>${u.extra[1]}</h4><p>${u.extra[2]}</p><div class="mats" style="margin-top:8px">${EXB[u.id]}</div></div></div>`:''}</article>`).join('');
 
 

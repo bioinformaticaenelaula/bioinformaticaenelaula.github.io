@@ -46,7 +46,7 @@ var BIO = (function () {
   /* Código de verificación: 10 caracteres (base32 de Crockford) = 30 bits de datos
      (práctica, nota × 100, día) enmascarados + 20 bits de firma (nombre y datos). */
   var B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  var PRACTICAS = { 1: 'Unidad 1 · EXPLORA 1', 2: 'Unidad 1 · ANALIZA 1', 3: 'Unidad 1 · INVESTIGA 1' };
+  var PRACTICAS = {"1": "Unidad 1 · EXPLORA 1", "2": "Unidad 1 · ANALIZA 1", "3": "Unidad 1 · INVESTIGA 1", "4": "Introducción · ACTIVIDADES DE INTRODUCCIÓN", "5": "Unidad 2 · EXPLORA 2", "6": "Unidad 2 · ANALIZA 2", "7": "Unidad 2 · INVESTIGA 2", "8": "Unidad 2 · Ampliación · EXPLORA 2+", "9": "Unidad 2 · Ampliación · ANALIZA 2+", "10": "Unidad 2 · Ampliación · INVESTIGA 2+", "11": "Unidad 3 · EXPLORA 3", "12": "Unidad 3 · ANALIZA 3", "13": "Unidad 3 · INVESTIGA 3", "14": "Unidad 3 · ÉTICA 3", "15": "Unidad 4 · EXPLORA 4", "16": "Unidad 4 · ANALIZA 4", "17": "Unidad 4 · INVESTIGA 4", "18": "Reto final · RETO FINAL (ESO)", "19": "Reto final · RETO FINAL (BACHILLERATO)"};
   var DAY0 = Date.UTC(2026, 0, 1);
   function normName(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toUpperCase(); }
   function bits(bytes, n) { var v = 0n; for (var i = 0; i < 8; i++) v = (v << 8n) | BigInt(bytes[i]); return v >> BigInt(64 - n); }
