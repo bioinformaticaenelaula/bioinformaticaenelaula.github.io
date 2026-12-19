@@ -27,6 +27,7 @@ table.v th{background:#eef2fc}
 .tick{color:var(--ok);font-weight:700}.cross{color:var(--bad);font-weight:700}
 .pending{background:#fff4e2;border-left:6px solid var(--part);padding:10px 14px;border-radius:8px}
 @media(max-width:640px){.lk{grid-template-columns:minmax(0,1fr)}}
+.warnbox{border:2px solid #b3261e;border-radius:10px;padding:6px 14px;margin:10px 0}
 </style>
 </head>
 <body>
@@ -35,6 +36,7 @@ table.v th{background:#eef2fc}
 <p class="kick">Para el profesorado</p>
 <h1>Recibe las notas de las prácticas online</h1>
 <p>Si quieres, las notas de tu alumnado pueden llegarte a una hoja de cálculo de Google. Te llevará unos cinco minutos y solo hay que hacerlo una vez. Las notas van a <strong>tu</strong> formulario: nadie más las ve y esta web no guarda ningún dato.</p>
+<p>Con tu enlace, la práctica envía sola dos filas a tu formulario, sin que el alumno tenga que pulsar nada: una <strong>al empezar</strong> (nombre, grupo y la palabra «iniciada» en la nota) y otra <strong>al terminar</strong>, con la nota y el código. Así ves quién ha empezado y si alguien ha empezado la misma práctica varias veces.</p>
 <p class="small">Si no configuras nada, las prácticas funcionan igual: al terminar, cada estudiante obtiene un justificante con su nota y un código de verificación que puede entregarte en PDF o como captura.</p>
 </div></header>
 <main class="wrap">
@@ -75,8 +77,8 @@ table.v th{background:#eef2fc}
 
 <section class="card">
 <h2><span class="n">4</span>Consulta las notas</h2>
-<p>Las notas aparecen en la pestaña <strong>Respuestas</strong> de tu formulario, una fila por estudiante y práctica. Pulsa <strong>Vincular con Hojas de cálculo</strong> para tenerlas en una hoja de cálculo.</p>
-<p>El alumnado podría cambiar la nota en el formulario antes de enviarlo, pero entonces el código no coincidiría. Para comprobarlo, selecciona las filas en la hoja de cálculo (desde la columna de la fecha hasta la del código), cópialas y pégalas aquí:</p>
+<p>Las filas aparecen en la pestaña <strong>Respuestas</strong> de tu formulario: una con «iniciada» cuando un estudiante empieza una práctica y otra con la nota cuando la termina. Pulsa <strong>Vincular con Hojas de cálculo</strong> para tenerlas en una hoja de cálculo.</p>
+<p>Para comprobar que las notas no se han manipulado y ver quién ha empezado una práctica más de una vez, selecciona las filas en la hoja de cálculo (desde la columna de la fecha hasta la del código), cópialas y pégalas aquí:</p>
 <textarea id="rows" class="link" placeholder="18/12/2026 10:05:00	Ana Pérez García	4.º ESO B	Unidad 1 · EXPLORA 1	7,50	ABCDE-FGHJK"></textarea>
 <div class="row"><button id="chkrows">Comprobar las filas</button></div>
 <div id="rowsout"></div>
@@ -129,7 +131,7 @@ table.v th{background:#eef2fc}
       PRACT.map(function (p, i) {
         var u = base + p[0] + '?f=' + f;
         return '<div class="lk"><b>' + p[1] + '</b><input type="text" readonly id="l' + i + '" value="' + esc(u) + '"><button class="sec cp" data-i="' + i + '">Copiar</button></div>';
-      }).join('') + '</div><p class="note">Haz una prueba antes de compartirlos: abre uno de los enlaces, responde un par de preguntas, pulsa «Enviar nota a mi profesor» y comprueba que el formulario se abre con los datos escritos y que la fila llega a tus respuestas.</p>';
+      }).join('') + '</div><p class="note">Haz una prueba antes de compartirlos: abre uno de los enlaces, escribe un nombre de prueba, responde un par de preguntas y termina la práctica. En tus respuestas deben aparecer dos filas: una «iniciada» y otra con la nota.</p>';
   };
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.cp'); if (!b) return;
@@ -145,9 +147,17 @@ table.v th{background:#eef2fc}
       : '<span class="cross">✘ El código no corresponde a ese nombre.</span> Revisa que el nombre esté escrito igual que en el justificante (no importan las mayúsculas ni las tildes).';
   };
   $('#chkrows').onclick = function () {
-    var lines = $('#rows').value.split(/\r?\n/).filter(function (l) { return l.trim(); }), out = [];
+    var lines = $('#rows').value.split(/\r?\n/).filter(function (l) { return l.trim(); }), out = [], starts = {}, ends = {};
+    function key(n, p) { return BIO.normName(n) + '|' + BIO.normName(p); }
     lines.forEach(function (l) {
       var c = l.split('\t').map(function (x) { return x.trim(); });
+      var si = c.findIndex(function (x) { return /^iniciada$/i.test(x); });
+      if (si >= 3) {
+        var k = key(c[si - 3], c[si - 1]);
+        (starts[k] = starts[k] || { n: c[si - 3], g: c[si - 2], p: c[si - 1], t: [] }).t.push(si >= 4 ? c[si - 4] : '');
+        out.push('<tr><td>' + esc(c[si - 3]) + '</td><td>' + esc(c[si - 2]) + '</td><td>' + esc(c[si - 1]) + '</td><td>iniciada</td><td></td><td colspan="2">Empezó' + (si >= 4 ? ' (' + esc(c[si - 4]) + ')' : '') + '</td></tr>');
+        return;
+      }
       var ci = c.findIndex(function (x) { return /^[0-9A-Za-z]{5}-?[0-9A-Za-z]{5}$/.test(x) && /\d/.test(x); });
       if (ci < 4) { out.push('<tr><td colspan="6">' + esc(l.slice(0, 80)) + '</td><td class="cross">No encuentro el código en esta fila</td></tr>'); return; }
       var name = c[ci - 4], grupo = c[ci - 3], pr = c[ci - 2], nota = c[ci - 1], code = c[ci];
@@ -157,9 +167,19 @@ table.v th{background:#eef2fc}
       else if (Math.abs(n - r.nota) > 0.005) msg = '<span class="cross">✘ La nota del código es ' + r.nota.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + '</span>';
       else if (BIO.normName(pr) !== BIO.normName(r.practica)) msg = '<span class="cross">✘ El código es de ' + esc(r.practica) + '</span>';
       else msg = '<span class="tick">✔ Correcto</span> (' + r.fecha + ')';
+      ends[key(name, pr)] = (ends[key(name, pr)] || 0) + 1;
       out.push('<tr><td>' + esc(name) + '</td><td>' + esc(grupo) + '</td><td>' + esc(pr) + '</td><td>' + esc(nota) + '</td><td>' + esc(code) + '</td><td colspan="2">' + msg + '</td></tr>');
     });
-    $('#rowsout').innerHTML = lines.length ? '<table class="v"><tr><th>Nombre</th><th>Grupo</th><th>Práctica</th><th>Nota</th><th>Código</th><th colspan="2">Comprobación</th></tr>' + out.join('') + '</table>' : '';
+    var warn = Object.keys(starts).filter(function (k) { return starts[k].t.length > 1; }).map(function (k) {
+      var s = starts[k];
+      return '<li><strong>' + esc(s.n) + '</strong> (' + esc(s.g) + ') empezó <strong>' + esc(s.p) + '</strong> ' + s.t.length + ' veces' + (s.t[0] ? ': ' + s.t.map(esc).join(', ') : '') + '.</li>';
+    });
+    var open = Object.keys(starts).filter(function (k) { return !ends[k]; }).map(function (k) {
+      return '<li>' + esc(starts[k].n) + ' (' + esc(starts[k].g) + '), ' + esc(starts[k].p) + '</li>';
+    });
+    $('#rowsout').innerHTML = (warn.length ? '<div class="warnbox"><p class="cross">⚠ Prácticas empezadas más de una vez:</p><ul>' + warn.join('') + '</ul></div>' : '') +
+      (open.length ? '<p><strong>Empezadas y sin nota todavía:</strong></p><ul>' + open.join('') + '</ul>' : '') +
+      (lines.length ? '<table class="v"><tr><th>Nombre</th><th>Grupo</th><th>Práctica</th><th>Nota</th><th>Código</th><th colspan="2">Comprobación</th></tr>' + out.join('') + '</table>' : '');
   };
 })();
 </script>

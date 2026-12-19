@@ -79,5 +79,11 @@ var BIO = (function () {
     return 'https://docs.google.com/forms/d/e/' + F.id + '/viewform?usp=pp_url' +
       F.e.map(function (e, i) { return '&entry.' + e + '=' + encodeURIComponent(vals[i]); }).join('');
   }
-  return { h: h, dec: dec, makeCode: makeCode, readCode: readCode, parseF: parseF, formURL: formURL, normName: normName, PRACTICAS: PRACTICAS };
+  /* Envía una fila al formulario del docente sin abrirlo (Google no deja leer la respuesta: no-cors). */
+  function sendForm(F, vals) {
+    var body = new URLSearchParams();
+    F.e.forEach(function (e, i) { body.append('entry.' + e, vals[i]); });
+    return fetch('https://docs.google.com/forms/d/e/' + F.id + '/formResponse', { method: 'POST', mode: 'no-cors', keepalive: true, body: body });
+  }
+  return { h: h, dec: dec, makeCode: makeCode, readCode: readCode, parseF: parseF, formURL: formURL, sendForm: sendForm, normName: normName, PRACTICAS: PRACTICAS };
 })();

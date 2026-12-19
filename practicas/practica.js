@@ -237,14 +237,37 @@
         '<dt>Fecha</dt><dd>' + fecha + '</dd><dt>Código</dt><dd class="code">' + code + '</dd></dl>' +
         '<p class="note">El código de verificación depende del nombre, la práctica, la nota y la fecha. Tu profesor o profesora puede comprobarlo en la web.</p>' + essayBlock() + '</div>' +
         '<div class="row noprint">' +
-        (F ? '<a class="btn send" id="send" target="_blank" rel="noopener" href="' + esc(BIO.formURL(F, [nombre, grupo, P.practica, nota, code])) + '">Enviar nota a mi profesor</a>' : '') +
         '<button class="sec" id="print">Guardar en PDF o imprimir</button></div>' +
-        '<p class="note noprint">' + (F
-          ? 'Al pulsar <strong>Enviar nota a mi profesor</strong> se abre un formulario con tus datos ya escritos: revisa que están bien y pulsa <strong>Enviar</strong> al final del formulario.'
-          : 'Si tu profesor o profesora te pide la nota, guarda este justificante en PDF o haz una captura de pantalla y entrégasela.') + '</p>';
+        (F ? '<p class="sent noprint" id="sent">Enviando tu nota a tu profesor o profesora…</p>' +
+          '<p class="note noprint">Si tu profesor o profesora no la recibe, <a id="send" target="_blank" rel="noopener" href="' + esc(BIO.formURL(F, [nombre, grupo, P.practica, nota, code])) + '">envíala desde este formulario</a>.</p>'
+          : '<p class="note noprint">Si tu profesor o profesora te pide la nota, guarda este justificante en PDF o haz una captura de pantalla y entrégasela.</p>');
+      if (F) {
+        if (st.sent === code) $('#sent').textContent = '✔ Tu nota ya se envió a tu profesor o profesora.';
+        else sendRow([nombre, grupo, P.practica, nota, code], function (ok) {
+          if (ok) { st.sent = code; save(); }
+          var m = $('#sent'); if (!m) return;
+          m.textContent = ok ? '✔ Tu nota se ha enviado a tu profesor o profesora.' : '✘ No se ha podido enviar tu nota (¿sin conexión?). Vuelve a pulsar el botón cuando tengas internet o usa el formulario.';
+          m.className = ok ? 'sent noprint' : 'sent ko noprint';
+        });
+      }
     }
     $('#print').onclick = function () { try { window.print(); } catch (e) {} };
     j.scrollIntoView({ block: 'start' });
+  }
+
+  function sendRow(vals, cb) {
+    try { BIO.sendForm(F, vals).then(function () { cb(true); }, function () { cb(false); }); } catch (e) { cb(false); }
+  }
+  function okName(n) { return BIO.normName(n).replace(/[^A-Z]/g, '').length >= 4; }
+  function gate() {
+    if (!F || st.started) return;
+    document.body.classList.add('gate'); $('#start').hidden = false;
+    $('#snombre').value = st.nombre || ''; $('#sgrupo').value = st.grupo || '';
+  }
+  function lockWho() {
+    if (!F || !st.started) return;
+    $('#nombre').value = st.nombre; $('#grupo').value = st.grupo;
+    $('#nombre').readOnly = $('#grupo').readOnly = true;
   }
 
   /* ---------- eventos ---------- */
@@ -288,9 +311,22 @@
       if (Q[k].type === 'multichoice') $$('input[name=q' + k + ']').forEach(function (x) { x.checked = false; });
       else if (!multi(Q[k])) { var x = $('#q' + k + 'in'); x.value = ''; x.focus(); }
     }
+    if (b && b.id === 'begin') {
+      var sn = $('#snombre').value.trim().replace(/\s+/g, ' '), sg = $('#sgrupo').value.trim();
+      if (!okName(sn)) { $('#starterr').textContent = 'Escribe tu nombre y apellidos.'; $('#snombre').focus(); return; }
+      if (!sg) { $('#starterr').textContent = 'Escribe tu grupo.'; $('#sgrupo').focus(); return; }
+      b.disabled = true; $('#starterr').textContent = '';
+      sendRow([sn, sg, P.practica, 'iniciada', '-'], function (ok) {
+        b.disabled = false;
+        if (!ok) { $('#starterr').textContent = 'No se ha podido conectar. Comprueba tu conexión a internet y vuelve a pulsar Empezar.'; return; }
+        st.nombre = sn; st.grupo = sg; st.started = new Date().toISOString(); save();
+        $('#start').hidden = true; document.body.classList.remove('gate'); lockWho(); window.scrollTo(0, 0);
+      });
+      return;
+    }
     if (b && b.id === 'finish') {
       var nombre = $('#nombre').value.trim().replace(/\s+/g, ' '), grupo = $('#grupo').value.trim();
-      if (BIO.normName(nombre).replace(/[^A-Z]/g, '').length < 4) { $('#finerr').textContent = 'Escribe tu nombre y apellidos.'; $('#nombre').focus(); return; }
+      if (!okName(nombre)) { $('#finerr').textContent = 'Escribe tu nombre y apellidos.'; $('#nombre').focus(); return; }
       if (!grupo) { $('#finerr').textContent = 'Escribe tu grupo.'; $('#grupo').focus(); return; }
       $('#finerr').textContent = '';
       if (DEF && P.graded && !st.done) {
@@ -320,12 +356,13 @@
     if (e.key === 'Enter' && !DEF && e.target.matches('.ans input[type=text]')) { var c = e.target.closest('.ans').querySelector('.chk'); if (c) c.click(); }
   });
   $('#nombre').value = st.nombre || ''; $('#grupo').value = st.grupo || '';
+  lockWho(); gate();
   save();
   Q.forEach(function (q, i) { render(i); });
   refresh();
   if (F) {
     var n = document.createElement('p'); n.className = 'small';
-    n.innerHTML = '✉️ Tu profesor o profesora recibirá tu nota: al terminar, pulsa <strong>Enviar nota a mi profesor</strong>.';
+    n.innerHTML = '✉️ Tu profesor o profesora recibe un aviso cuando empiezas esta práctica y tu nota cuando la terminas.';
     document.querySelector('header.top .wrap').appendChild(n);
   }
 })();

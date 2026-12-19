@@ -88,3 +88,7 @@ footer{padding:20px 0 40px;font-size:15px;opacity:.8}
   #fin{box-shadow:none;padding:0}
   .cert{border-color:#333}
 }
+
+body.gate #qs,body.gate #fin,body.gate nav.bar{display:none}
+.sent{font-weight:600;margin:10px 0 0}
+.sent.ko{color:#b3261e}
